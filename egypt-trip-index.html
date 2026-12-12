@@ -1,0 +1,2944 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EGYPT 2027｜埃及 11 天 9 夜旅行奶油手帳</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet">
+    <style>
+        /* ==================== 韓系奶油可愛風格 × 埃及暖陽沙漠色票 CSS Variables ==================== */
+        :root {
+            --color-primary: #765C4D;        /* 咖啡棕 (主要按鈕、標題強調、手繪線條) */
+            --color-primary-hover: #5E483B;
+            --color-secondary: #B99A83;      /* 沙漠奶茶棕 (次要裝飾、標籤線條) */
+            --color-background: #FFF9F2;     /* 奶油白 (60% 全站底色) */
+            --color-surface: #FFFFFF;        /* 純淨白 (卡片底色) */
+            --color-beige: #F3E9DC;          /* 燕麥米 (20% 區塊底色、次要按鈕、Footer) */
+            --color-beige-hover: #E7D9C6;
+            --color-pink: #F6DCE1;           /* 櫻花粉 (10% 柔和點綴、徽章) */
+            --color-pink-dark: #EFBCC5;      /* 蜜桃粉 (強調按鈕) */
+            --color-pink-hover: #E5A6B1;
+            --color-sage: #DCE6D8;           /* 綠洲鼠尾草綠 (地圖/導航/完成狀態) */
+            --color-text: #49382F;           /* 深咖啡主文字 */
+            --color-text-secondary: #9B8779; /* 暖灰棕次要說明文字 */
+            --color-border: #EFE5DA;         /* 溫潤米色邊框 */
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', 'Noto Sans TC', sans-serif;
+            background-color: var(--color-background);
+            color: var(--color-text);
+            overflow-x: hidden;
+        }
+
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+        /* 韓系可愛手繪 SVG 統一樣式 */
+        .doodle-svg {
+            stroke: var(--color-primary);
+            stroke-width: 1.8;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        /* 柔和浮起與 180ms 輕快微互動 */
+        .cream-card {
+            background-color: var(--color-surface);
+            border: 1.5px solid var(--color-border);
+            border-radius: 20px;
+            transition: transform 200ms ease, box-shadow 200ms ease, border-color 200ms ease;
+        }
+        .cream-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px -6px rgba(118, 92, 77, 0.10);
+            border-color: var(--color-secondary);
+        }
+
+        /* 統一按鈕樣式系統 */
+        .btn-cream-primary {
+            background-color: var(--color-primary);
+            color: #FFFFFF;
+            transition: background-color 180ms ease, transform 180ms ease;
+        }
+        .btn-cream-primary:hover { background-color: var(--color-primary-hover); }
+
+        .btn-cream-secondary {
+            background-color: var(--color-beige);
+            color: var(--color-primary);
+            border: 1px solid var(--color-border);
+            transition: background-color 180ms ease, transform 180ms ease;
+        }
+        .btn-cream-secondary:hover { background-color: var(--color-beige-hover); }
+
+        .btn-cream-pink {
+            background-color: var(--color-pink-dark);
+            color: var(--color-text);
+            transition: background-color 180ms ease, transform 180ms ease;
+        }
+        .btn-cream-pink:hover { background-color: var(--color-pink-hover); }
+
+        .btn-cream-sage {
+            background-color: var(--color-sage);
+            color: var(--color-text);
+            transition: filter 180ms ease;
+        }
+        .btn-cream-sage:hover { filter: brightness(0.95); }
+
+        /* 分頁切換狀態 */
+        .tab-btn {
+            transition: all 180ms ease;
+            color: var(--color-text-secondary);
+        }
+        .tab-btn:hover {
+            background-color: var(--color-beige);
+            color: var(--color-primary);
+        }
+        .tab-btn.active {
+            background-color: var(--color-primary);
+            color: #FFFFFF;
+            box-shadow: 0 4px 10px -2px rgba(118, 92, 77, 0.25);
+        }
+
+        /* 每日選擇膠囊 */
+        .day-pill {
+            transition: all 180ms ease;
+            background-color: var(--color-surface);
+            border: 1.5px solid var(--color-border);
+            color: var(--color-text);
+        }
+        .day-pill:hover {
+            background-color: var(--color-beige);
+            border-color: var(--color-secondary);
+        }
+        .day-pill.active {
+            background-color: var(--color-pink);
+            color: var(--color-text);
+            border-color: var(--color-pink-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 14px -4px rgba(118, 92, 77, 0.16);
+        }
+
+        /* 收藏愛心彈跳微動畫 */
+        @keyframes heartPop {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.25); }
+            100% { transform: scale(1); }
+        }
+        .heart-pop { animation: heartPop 220ms ease; }
+
+        /* 輸入框統一奶油圓角風格 */
+        .cream-input {
+            background-color: var(--color-background);
+            border: 1.5px solid var(--color-border);
+            color: var(--color-text);
+            border-radius: 14px;
+            transition: border-color 180ms ease, background-color 180ms ease;
+        }
+        .cream-input:focus {
+            outline: none;
+            border-color: var(--color-primary);
+            background-color: #FFFFFF;
+        }
+
+        @media print {
+            header, nav, footer, button, .no-print { display: none !important; }
+            body { background: #FFFFFF !important; }
+            .cream-card { box-shadow: none !important; break-inside: avoid; }
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-[#F6DCE1] selection:text-[#49382F]">
+
+    <!-- 頂部導覽列 -->
+    <header class="sticky top-0 z-40 bg-[#FFF9F2]/95 backdrop-blur-md border-b border-[#EFE5DA]">
+        <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between gap-2">
+            <!-- 品牌 Logo：小金字塔與沙漠太陽手繪插畫 -->
+            <div class="flex items-center gap-2.5">
+                <div class="w-10 h-10 rounded-2xl bg-[#F6DCE1] border border-[#EFBCC5] flex items-center justify-center shrink-0">
+                    <!-- 可愛金字塔與太陽 SVG -->
+                    <svg class="w-6 h-6 doodle-svg" viewBox="0 0 32 32" fill="none">
+                        <circle cx="23" cy="9" r="3.5" fill="#F3E9DC"/>
+                        <path d="M5 24L14.5 9L24 24H5Z" fill="#FFF9F2"/>
+                        <path d="M14.5 9L17.5 24"/>
+                        <path d="M19 24L23.5 16L28 24H19Z" fill="#F3E9DC"/>
+                        <path d="M3 24H29"/>
+                    </svg>
+                </div>
+                <div>
+                    <div class="flex items-center gap-1.5">
+                        <h1 class="font-extrabold text-base sm:text-lg tracking-tight text-[#49382F]">EGYPT 2027</h1>
+                        <span class="hidden sm:inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-[#F3E9DC] text-[#765C4D] border border-[#EFE5DA]">
+                            ✿ 埃及 11 天 9 夜手帳
+                        </span>
+                    </div>
+                    <p id="header-subtitle" class="text-[11px] text-[#9B8779] font-medium">THE LAND OF PHARAOHS · 11 DAYS 9 NIGHTS</p>
+                </div>
+            </div>
+
+            <!-- 右側隨身工具：埃鎊/美金匯率速算器 & 備份/列印功能 -->
+            <div class="flex items-center gap-1.5 sm:gap-2">
+                <!-- 埃鎊匯率膠囊 -->
+                <div class="flex items-center bg-[#FFFFFF] border border-[#EFE5DA] rounded-2xl px-2.5 py-1.5 gap-1.5 shadow-2xs" title="可自由調整匯率，預設 1 EGP ≈ 0.65 TWD">
+                    <span class="text-xs font-bold text-[#765C4D]">EGP</span>
+                    <input type="number" id="quick-egp" value="100" oninput="convertFromEGP()" class="w-12 sm:w-16 text-xs font-bold bg-transparent focus:outline-none text-right text-[#49382F]" aria-label="埃及鎊金額">
+                    <span class="text-[11px] text-[#9B8779]">≈ NT$</span>
+                    <span id="quick-twd" class="text-xs font-extrabold text-[#765C4D]">65</span>
+                </div>
+
+                <!-- 匯出 JSON 備份 -->
+                <button onclick="exportItineraryJSON()" title="匯出全站備份檔 (.json)" class="p-2.5 rounded-2xl btn-cream-secondary text-xs font-bold flex items-center gap-1.5">
+                    <svg class="w-4 h-4 doodle-svg" viewBox="0 0 24 24" fill="none">
+                        <rect x="4" y="10" width="16" height="10" rx="2" fill="#F6DCE1"/>
+                        <rect x="3" y="7" width="18" height="3.5" rx="1.5" fill="#FFF9F2"/>
+                        <path d="M12 7V20"/>
+                        <path d="M12 7C12 7 9.5 3.5 7.5 4.8C6 5.8 7.5 7 12 7Z" fill="#F6DCE1"/>
+                        <path d="M12 7C12 7 14.5 3.5 16.5 4.8C18 5.8 16.5 7 12 7Z" fill="#F6DCE1"/>
+                    </svg>
+                    <span class="hidden md:inline">匯出備份</span>
+                </button>
+                <!-- 匯入 JSON 備份 -->
+                <label title="匯入備份檔 (.json)" class="p-2.5 rounded-2xl btn-cream-secondary text-xs font-bold flex items-center gap-1.5 cursor-pointer">
+                    <svg class="w-4 h-4 doodle-svg" viewBox="0 0 24 24" fill="none">
+                        <path d="M6.5 18H17.5C19.7 18 21.5 16.2 21.5 14C21.5 12 20 10.3 18 10C17.4 7.1 14.9 5 12 5C9.4 5 7.2 6.7 6.3 9.1C4.1 9.5 2.5 11.4 2.5 13.7C2.5 16.1 4.3 18 6.5 18Z" fill="#FFF9F2"/>
+                        <path d="M12 15V10M12 10L9.8 12.2M12 10L14.2 12.2"/>
+                    </svg>
+                    <span class="hidden md:inline">匯入</span>
+                    <input type="file" accept=".json" onchange="importItineraryJSON(event)" class="hidden">
+                </label>
+                <!-- 離線下載 HTML -->
+                <button onclick="downloadOfflineHTML()" title="下載單一離線 HTML 網頁" class="hidden sm:flex p-2.5 rounded-2xl btn-cream-pink text-xs font-bold items-center gap-1.5">
+                    <i class="fa-solid fa-download"></i>
+                    <span class="hidden lg:inline">離線下載</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- 韓系奶油主視覺 Banner (60% 奶油白 + 20% 燕麥米 + 10% 櫻花粉 + 埃及可愛手繪插畫) -->
+    <section class="max-w-5xl mx-auto px-4 pt-5 pb-3">
+        <div class="relative overflow-hidden rounded-[24px] bg-gradient-to-br from-[#F3E9DC] via-[#FFF9F2] to-[#F6DCE1] border border-[#EFE5DA] p-6 sm:p-8">
+            <!-- 右上角可愛金字塔、微笑雲朵與沙漠太陽手繪插畫 -->
+            <div class="pointer-events-none absolute -right-2 -top-2 sm:right-6 sm:top-4 opacity-95">
+                <svg class="w-32 h-28 sm:w-40 sm:h-32 doodle-svg" viewBox="0 0 160 120" fill="none">
+                    <!-- 沙漠暖陽 -->
+                    <circle cx="122" cy="28" r="12" fill="#F6DCE1"/>
+                    <path d="M122 9V12M122 44V47M103 28H106M138 28H141M108 14L111 17M133 39L136 42M136 14L133 17M111 39L108 42"/>
+                    <!-- 微笑雲朵 -->
+                    <path d="M32 54H82C90 54 96 48 96 40C96 33 90.5 27 83.5 26C81 16 72 9 61 9C51 9 43 15 40 23.5C32 24.8 26 31.5 26 40C26 48 32 54 32 54Z" fill="#FFFFFF"/>
+                    <circle cx="53" cy="38" r="1.4" fill="#765C4D"/>
+                    <circle cx="68" cy="38" r="1.4" fill="#765C4D"/>
+                    <path d="M58 40.5C59.5 42 62 42 63.5 40.5"/>
+                    <ellipse cx="48" cy="40.5" rx="2.4" ry="1.4" fill="#EFBCC5" stroke="none"/>
+                    <ellipse cx="73" cy="40.5" rx="2.4" ry="1.4" fill="#EFBCC5" stroke="none"/>
+                    <!-- 可愛雙金字塔 -->
+                    <path d="M46 104L78 58L110 104H46Z" fill="#FFF9F2"/>
+                    <path d="M78 58L86 104"/>
+                    <path d="M92 104L112 75L132 104H92Z" fill="#F3E9DC"/>
+                    <path d="M34 104H144"/>
+                    <!-- 星星點綴 -->
+                    <path d="M20 68L22 72L26 74L22 76L20 80L18 76L14 74L18 72L20 68Z" fill="#F6DCE1"/>
+                </svg>
+            </div>
+
+            <div class="relative z-10 max-w-2xl">
+                <div class="flex flex-wrap items-center gap-2 mb-3">
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FFFFFF] border border-[#EFE5DA] text-xs font-bold text-[#765C4D]">
+                        ✦ 穿越千年神殿 × 吉薩金字塔 × 尼羅河遊輪
+                    </span>
+                    <button onclick="openEditOverviewModal()" class="px-3 py-1 rounded-full btn-cream-secondary text-xs font-bold flex items-center gap-1">
+                        <i class="fa-solid fa-pen text-[10px]"></i> 編輯旅程總覽
+                    </button>
+                </div>
+
+                <h2 id="hero-title" class="text-2xl sm:text-3xl font-black tracking-tight text-[#49382F] mb-2 leading-snug">
+                    埃及 11 天 9 夜・古文明探索之旅
+                </h2>
+                <p id="hero-desc" class="text-xs sm:text-sm text-[#765C4D]/90 leading-relaxed mb-4">
+                    從吉薩金字塔群、開羅博物館到阿斯旺搭乘尼羅河遊輪北上路克索，把每一座神殿、照片回憶、實用阿拉伯語與旅伴分帳都收錄在這本溫柔奶油手帳裡 ♡
+                </p>
+
+                <!-- 旅程總覽可編輯膠囊列 -->
+                <div id="overview-pills" class="flex flex-wrap items-center gap-2 text-xs font-bold">
+                    <!-- JS 動態渲染 -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 主功能分頁導覽列 -->
+    <nav class="sticky top-[65px] z-30 bg-[#FFF9F2]/95 backdrop-blur-md border-b border-[#EFE5DA] py-2.5">
+        <div class="max-w-5xl mx-auto px-4 flex items-center gap-2 overflow-x-auto no-scrollbar">
+            <button onclick="switchMainTab('itinerary')" id="nav-itinerary" class="tab-btn active shrink-0 px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-bold flex items-center gap-2">
+                <svg class="w-4 h-4 stroke-current" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="5" width="18" height="16" rx="4"/>
+                    <path d="M8 3V7M16 3V7M3 10H21"/>
+                    <path d="M12 13L12.8 14.7L14.6 15L13.3 16.2L13.6 18L12 17.1L10.4 18L10.7 16.2L9.4 15L11.2 14.7L12 13Z"/>
+                </svg>
+                每日行程 (11天)
+            </button>
+            <button onclick="switchMainTab('flight-hotel')" id="nav-flight-hotel" class="tab-btn shrink-0 px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-bold flex items-center gap-2">
+                <svg class="w-4 h-4 stroke-current" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 20.5C12 20.5 4 15.2 4 9.5C4 6.8 6.1 4.8 8.6 4.8C10.2 4.8 11.4 5.6 12 6.7C12.6 5.6 13.8 4.8 15.4 4.8C17.9 4.8 20 6.8 20 9.5C20 15.2 12 20.5 12 20.5Z"/>
+                </svg>
+                航班與住宿
+            </button>
+            <button onclick="switchMainTab('food')" id="nav-food" class="tab-btn shrink-0 px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-bold flex items-center gap-2">
+                <svg class="w-4 h-4 stroke-current" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M5 9H16V15C16 17.8 13.8 20 11 20H10C7.2 20 5 17.8 5 15V9Z"/>
+                    <path d="M16 11H18.5C19.6 11 20.5 11.9 20.5 13C20.5 14.1 19.6 15 18.5 15H16"/>
+                    <path d="M8.5 4.5C8.5 5.5 7.5 6 7.5 7M12.5 4.5C12.5 5.5 11.5 6 11.5 7"/>
+                </svg>
+                埃及必吃美食
+            </button>
+            <button onclick="switchMainTab('prep')" id="nav-prep" class="tab-btn shrink-0 px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-bold flex items-center gap-2">
+                <svg class="w-4 h-4 stroke-current" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="2.5"/>
+                    <path d="M12 4C13.8 4 14.8 6 13.5 7.8C15.5 7.2 17.5 8.8 16.8 10.8C18.5 11.5 18.5 14 16.5 14.5C17.2 16.5 15.2 18.2 13.5 17C13.5 19 10.5 19 10.5 17C8.8 18.2 6.8 16.5 7.5 14.5C5.5 14 5.5 11.5 7.2 10.8C6.5 8.8 8.5 7.2 10.5 7.8C9.2 6 10.2 4 12 4Z"/>
+                </svg>
+                翻譯・救援・準備
+            </button>
+            <button onclick="switchMainTab('budget')" id="nav-budget" class="tab-btn shrink-0 px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-bold flex items-center gap-2">
+                <svg class="w-4 h-4 stroke-current" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M6 8H18L19 20H5L6 8Z"/>
+                    <path d="M9 8V6C9 4.3 10.3 3 12 3C13.7 3 15 4.3 15 6V8"/>
+                    <path d="M10 13C10.8 14 13.2 14 14 13"/>
+                </svg>
+                記帳與分帳
+            </button>
+        </div>
+    </nav>
+
+    <!-- 主內容區 -->
+    <main class="max-w-5xl mx-auto px-4 py-6">
+
+        <!-- ==================== 1. 每日行程 (ITINERARY) ==================== -->
+        <section id="tab-itinerary" class="tab-content space-y-5">
+            <!-- 天數切換膠囊列 (Day 1 ~ Day 11 可直接點鉛筆編輯，也可加一天) -->
+            <div class="flex items-center gap-2.5 overflow-x-auto no-scrollbar pb-1" id="day-selector">
+                <!-- JS 動態生成 -->
+            </div>
+
+            <!-- 當日主題卡與自由編輯操作列 -->
+            <div id="day-header-card" class="cream-card p-5 sm:p-6">
+                <!-- JS 動態生成 -->
+            </div>
+
+            <!-- 行程時間軸卡片列表 -->
+            <div id="itinerary-timeline" class="space-y-4">
+                <!-- JS 動態生成 -->
+            </div>
+
+            <!-- 底部新增行程 & 複製 LINE 行程表 / 列印按鈕 -->
+            <div class="flex flex-wrap items-center justify-between gap-3 pt-2 no-print">
+                <button onclick="openAddItemModal()" class="flex-1 sm:flex-none px-5 py-3 rounded-2xl btn-cream-primary font-bold text-sm flex items-center justify-center gap-2 shadow-xs">
+                    <i class="fa-solid fa-plus"></i> 新增當日行程
+                </button>
+                <div class="flex flex-wrap items-center gap-2 w-full sm:w-auto justify-end">
+                    <button onclick="copyItineraryAsText()" class="px-4 py-2.5 rounded-2xl btn-cream-pink text-xs font-bold flex items-center gap-1.5">
+                        <i class="fa-regular fa-copy"></i> 複製 LINE 行程表
+                    </button>
+                    <button onclick="window.print()" class="px-3.5 py-2.5 rounded-2xl btn-cream-secondary text-xs font-bold flex items-center gap-1.5">
+                        <i class="fa-solid fa-print"></i> 列印 / PDF
+                    </button>
+                    <button onclick="resetAllToDefault()" class="px-3.5 py-2.5 rounded-2xl btn-cream-secondary text-xs font-bold flex items-center gap-1.5" title="恢復為預設埃及行程">
+                        <i class="fa-solid fa-rotate-left"></i> 重置預設
+                    </button>
+                </div>
+            </div>
+
+            <!-- 埃及旅行照片牆 (保留原埃及index照片牆功能並升級支援刪除與大圖預覽) -->
+            <div class="cream-card p-5 sm:p-6 mt-6">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                    <div>
+                        <h3 class="text-lg font-black text-[#49382F] flex items-center gap-2">
+                            <span class="w-8 h-8 rounded-2xl bg-[#F6DCE1] text-[#765C4D] flex items-center justify-center"><i class="fa-solid fa-camera-retro"></i></span>
+                            我的埃及旅行照片牆
+                        </h3>
+                        <p class="text-xs text-[#9B8779] mt-0.5">上傳旅途精選照片，會自動壓縮保存並隨離線 HTML / 備份檔一起打包 ♡</p>
+                    </div>
+                    <label class="px-4 py-2 rounded-2xl btn-cream-primary text-xs font-bold cursor-pointer flex items-center gap-1.5">
+                        <i class="fa-solid fa-plus"></i> 上傳照片
+                        <input type="file" accept="image/*" multiple onchange="handleGalleryUpload(event)" class="hidden">
+                    </label>
+                </div>
+                <div id="gallery-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3 mt-3">
+                    <!-- JS 動態渲染 -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 2. 航班與住宿 (FLIGHT & HOTEL) ==================== -->
+        <section id="tab-flight-hotel" class="tab-content hidden space-y-6">
+            <!-- 國際 / 國內航班區塊 -->
+            <div class="cream-card p-6">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                    <div>
+                        <h2 class="text-lg sm:text-xl font-black text-[#49382F] flex items-center gap-2.5">
+                            <span class="w-9 h-9 rounded-2xl bg-[#F6DCE1] text-[#765C4D] flex items-center justify-center">
+                                <i class="fa-solid fa-plane-departure"></i>
+                            </span>
+                            國際 & 國內航班資訊
+                        </h2>
+                        <p class="text-xs text-[#9B8779] mt-1">包含台灣往返開羅國際線，以及開羅 ⇄ 阿斯旺 / 路克索國內線航班</p>
+                    </div>
+                    <button onclick="openAddFlightModal()" class="px-3.5 py-2 rounded-2xl btn-cream-primary text-xs font-bold flex items-center gap-1.5">
+                        <i class="fa-solid fa-plus"></i> 新增航班
+                    </button>
+                </div>
+                <div id="flights-container" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <!-- JS 動態生成 -->
+                </div>
+            </div>
+
+            <!-- 住宿與尼羅河遊輪區塊 -->
+            <div class="cream-card p-6">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                    <div>
+                        <h2 class="text-lg sm:text-xl font-black text-[#49382F] flex items-center gap-2.5">
+                            <span class="w-9 h-9 rounded-2xl bg-[#F3E9DC] text-[#765C4D] flex items-center justify-center">
+                                <i class="fa-solid fa-bed"></i>
+                            </span>
+                            住宿與尼羅河遊輪安排（9 晚）
+                        </h2>
+                        <p class="text-xs text-[#9B8779] mt-1">點擊右上角鉛筆圖示即可填入飯店名稱、船名、訂房編號與地址</p>
+                    </div>
+                    <button onclick="openAddHotelModal()" class="px-3.5 py-2 rounded-2xl btn-cream-primary text-xs font-bold flex items-center gap-1.5">
+                        <i class="fa-solid fa-plus"></i> 新增住宿
+                    </button>
+                </div>
+                <div id="hotels-container" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <!-- JS 動態生成 -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 3. 埃及必吃美食清單 (FOOD GUIDE) ==================== -->
+        <section id="tab-food" class="tab-content hidden space-y-5">
+            <div class="cream-card p-5 sm:p-6">
+                <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+                    <div>
+                        <h2 class="text-lg sm:text-xl font-black text-[#49382F] flex items-center gap-2">
+                            <span>✿ 埃及必吃美食打卡清單</span>
+                            <span id="food-progress" class="text-xs font-extrabold px-3 py-1 rounded-full bg-[#F6DCE1] text-[#765C4D]">已解鎖 0 / 8 道</span>
+                        </h2>
+                        <p class="text-xs text-[#9B8779] mt-1">點擊右上角愛心可收藏/打卡吃過的埃及美食，也可自由新增自己的口袋名單 ♡</p>
+                    </div>
+                    <button onclick="openAddFoodModal()" class="px-4 py-2 rounded-2xl btn-cream-primary text-xs font-bold flex items-center gap-1.5">
+                        <i class="fa-solid fa-plus"></i> 新增美食
+                    </button>
+                </div>
+
+                <!-- 分類篩選 -->
+                <div class="flex flex-wrap items-center gap-2">
+                    <button onclick="filterFood('all')" id="food-cat-all" class="food-cat-btn px-3.5 py-2 rounded-2xl text-xs font-bold btn-cream-primary">全部美食</button>
+                    <button onclick="filterFood('main')" id="food-cat-main" class="food-cat-btn px-3.5 py-2 rounded-2xl text-xs font-bold btn-cream-secondary">🍲 經典主食</button>
+                    <button onclick="filterFood('meat')" id="food-cat-meat" class="food-cat-btn px-3.5 py-2 rounded-2xl text-xs font-bold btn-cream-secondary">🍖 烤肉料理</button>
+                    <button onclick="filterFood('snack')" id="food-cat-snack" class="food-cat-btn px-3.5 py-2 rounded-2xl text-xs font-bold btn-cream-secondary">🥙 街頭小吃</button>
+                    <button onclick="filterFood('drink')" id="food-cat-drink" class="food-cat-btn px-3.5 py-2 rounded-2xl text-xs font-bold btn-cream-secondary">🥤 飲品甜點</button>
+                </div>
+            </div>
+
+            <!-- 美食卡片網格 -->
+            <div id="food-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                <!-- JS 動態生成 -->
+            </div>
+        </section>
+
+        <!-- ==================== 4. 翻譯・救援・行前準備 (PREP & TOOLS) ==================== -->
+        <section id="tab-prep" class="tab-content hidden space-y-6">
+
+            <!-- 實用阿拉伯語手指會話卡 & 即時翻譯 (無任何韓文) -->
+            <div class="cream-card p-5 sm:p-6">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                    <div>
+                        <h2 class="text-lg sm:text-xl font-black text-[#49382F] flex items-center gap-2">
+                            <span class="w-8 h-8 rounded-2xl bg-[#F6DCE1] text-[#765C4D] flex items-center justify-center"><i class="fa-solid fa-language"></i></span>
+                            實用阿拉伯語手指會話卡 & 即時翻譯
+                        </h2>
+                        <p class="text-xs text-[#9B8779] mt-1">支援即時繁中 ⇄ 阿拉伯文 / 英文互譯與大字卡展示，亦可自由新增常用句子</p>
+                    </div>
+                    <button onclick="openAddPhraseModal()" class="px-3.5 py-2 rounded-2xl btn-cream-primary text-xs font-bold flex items-center gap-1.5">
+                        <i class="fa-solid fa-plus"></i> 新增會話句
+                    </button>
+                </div>
+
+                <!-- 即時語言翻譯小工具 -->
+                <div class="bg-[#F3E9DC]/70 border border-[#EFE5DA] rounded-[20px] p-4 sm:p-5 mb-5">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                        <span class="text-xs font-black text-[#765C4D] flex items-center gap-1.5">
+                            ✿ 即時語言翻譯機 (繁中 ⇄ 阿拉伯文 / 英文)
+                        </span>
+                        <div class="flex items-center gap-1.5">
+                            <select id="trans-dir" onchange="updateTranslatePlaceholder()" class="px-3 py-1.5 rounded-xl bg-[#FFFFFF] border border-[#EFE5DA] text-xs font-bold text-[#49382F] focus:outline-none">
+                                <option value="zh-TW|ar">🇹🇼 繁體中文 ➔ 🇪🇬 阿拉伯文</option>
+                                <option value="ar|zh-TW">🇪🇬 阿拉伯文 ➔ 🇹🇼 繁體中文</option>
+                                <option value="zh-TW|en">🇹🇼 繁體中文 ➔ 🇬🇧 英文</option>
+                            </select>
+                            <a href="https://translate.google.com/?sl=zh-TW&tl=ar&op=images" target="_blank" class="px-3 py-1.5 rounded-xl btn-cream-sage text-xs font-bold flex items-center gap-1" title="開啟 Google 拍照翻譯菜單或路牌">
+                                <i class="fa-solid fa-camera"></i> Google 拍照翻譯
+                            </a>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-12 gap-3 items-stretch">
+                        <div class="md:col-span-5 flex flex-col">
+                            <textarea id="trans-input" rows="2" placeholder="輸入想翻譯的中文（例如：請問這個多少錢？請不要加辣）..." class="w-full flex-1 p-3 bg-[#FFFFFF] border border-[#EFE5DA] rounded-2xl text-sm text-[#49382F] focus:outline-none focus:border-[#765C4D] resize-none"></textarea>
+                            <button onclick="runLiveTranslate()" id="trans-btn" class="mt-2 w-full py-2.5 rounded-2xl btn-cream-primary text-xs font-bold flex items-center justify-center gap-1.5">
+                                <i class="fa-solid fa-language"></i> 立即翻譯
+                            </button>
+                        </div>
+                        <div class="md:col-span-7 bg-[#FFFFFF] border border-[#EFE5DA] rounded-2xl p-3.5 flex flex-col justify-between min-h-[108px]">
+                            <div>
+                                <div class="text-[11px] font-bold text-[#9B8779] mb-1">翻譯結果：</div>
+                                <div id="trans-output" class="text-lg sm:text-xl font-black text-[#49382F] leading-snug break-words">請輸入文字並點擊「立即翻譯」</div>
+                            </div>
+                            <div class="flex flex-wrap items-center justify-end gap-1.5 mt-3 pt-2 border-t border-[#EFE5DA]">
+                                <button onclick="showTranslatedInModal()" class="px-3 py-1.5 rounded-xl btn-cream-pink text-xs font-bold flex items-center gap-1">
+                                    <i class="fa-solid fa-expand"></i> 放大給當地人看
+                                </button>
+                                <button onclick="copyTranslatedResult()" class="px-3 py-1.5 rounded-xl btn-cream-secondary text-xs font-bold flex items-center gap-1">
+                                    <i class="fa-regular fa-copy"></i> 複製
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 阿拉伯語會話卡網格 -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3" id="arabic-phrases-grid">
+                    <!-- JS 動態生成 -->
+                </div>
+            </div>
+
+            <!-- 隨身便利設施：附近公廁 & 藥局位置一鍵定位搜尋 -->
+            <div class="cream-card p-5 sm:p-6">
+                <div class="mb-4">
+                    <h2 class="text-lg sm:text-xl font-black text-[#49382F] flex items-center gap-2">
+                        <span class="w-8 h-8 rounded-2xl bg-[#DCE6D8] text-[#49382F] flex items-center justify-center"><i class="fa-solid fa-map-pin"></i></span>
+                        附近公廁與藥局一鍵定位搜尋
+                    </h2>
+                    <p class="text-xs text-[#9B8779] mt-1">在開羅、阿斯旺或路克索臨時需要找洗手間或藥局時，點擊下方按鈕自動開啟 Google Maps 搜尋周邊最近設施</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <!-- 公廁位置 -->
+                    <div class="p-4 rounded-2xl bg-[#FFF9F2] border border-[#EFE5DA] flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-1.5">
+                                <span class="text-base font-black text-[#49382F] flex items-center gap-2">
+                                    <i class="fa-solid fa-restroom text-[#765C4D]"></i> 附近公廁位置 (حمام / Toilet)
+                                </span>
+                                <button onclick="copyText('أين الحمام؟ (Where is the toilet?)')" class="text-[11px] font-bold bg-[#FFFFFF] px-2.5 py-1 rounded-xl border border-[#EFE5DA] text-[#765C4D] hover:bg-[#F3E9DC] transition">
+                                    <i class="fa-regular fa-copy"></i> 複製阿語
+                                </button>
+                            </div>
+                            <p class="text-xs text-[#9B8779] leading-relaxed mb-3">
+                                埃及景區公廁多需支付小額清潔費（約 5–10 埃鎊），建議隨身攜帶衛生紙、濕紙巾與小面額埃鎊零錢。
+                            </p>
+                        </div>
+                        <button onclick="searchNearbyFacility('Public Toilet حمام')" class="w-full py-2.5 px-3 rounded-2xl btn-cream-sage text-xs font-bold flex items-center justify-center gap-1.5">
+                            <i class="fa-solid fa-location-arrow"></i> Google Maps 搜尋附近公廁
+                        </button>
+                    </div>
+
+                    <!-- 藥局位置 -->
+                    <div class="p-4 rounded-2xl bg-[#FFF9F2] border border-[#EFE5DA] flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-1.5">
+                                <span class="text-base font-black text-[#49382F] flex items-center gap-2">
+                                    <i class="fa-solid fa-kit-medical text-[#765C4D]"></i> 附近藥局位置 (صيدلية / Pharmacy)
+                                </span>
+                                <button onclick="copyText('صيدلية (Pharmacy)')" class="text-[11px] font-bold bg-[#FFFFFF] px-2.5 py-1 rounded-xl border border-[#EFE5DA] text-[#765C4D] hover:bg-[#F3E9DC] transition">
+                                    <i class="fa-regular fa-copy"></i> 複製阿語
+                                </button>
+                            </div>
+                            <p class="text-xs text-[#9B8779] leading-relaxed mb-3">
+                                埃及藥局（Pharmacy / صيدلية）在市區相當常見，購買腸胃藥、防曬或電解質粉時可向藥師出示英文或翻譯畫面。
+                            </p>
+                        </div>
+                        <button onclick="searchNearbyFacility('Pharmacy صيدلية')" class="w-full py-2.5 px-3 rounded-2xl btn-cream-sage text-xs font-bold flex items-center justify-center gap-1.5">
+                            <i class="fa-solid fa-location-arrow"></i> Google Maps 搜尋附近藥局
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 突發狀況緊急救援與台灣駐外急難救助 (可自由編輯補充當地聯絡人) -->
+            <div class="bg-[#F6DCE1]/45 rounded-[24px] p-5 sm:p-6 border border-[#EFBCC5]">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                    <div>
+                        <h2 class="text-lg sm:text-xl font-black text-[#49382F] flex items-center gap-2">
+                            <span class="w-8 h-8 rounded-2xl bg-[#EFBCC5] text-[#49382F] flex items-center justify-center"><i class="fa-solid fa-phone-volume"></i></span>
+                            突發狀況緊急聯絡與駐外代表處
+                        </h2>
+                        <p class="text-xs text-[#765C4D] mt-1">遇遺失護照、急病就醫或需聯繫當地導遊/大使館時，可直接一鍵撥號求助</p>
+                    </div>
+                    <button onclick="openEditEmergencyModal()" class="px-3.5 py-2 rounded-2xl btn-cream-secondary text-xs font-bold flex items-center gap-1.5">
+                        <i class="fa-solid fa-pen"></i> 編輯當地緊急聯絡人
+                    </button>
+                </div>
+
+                <!-- 埃及當地緊急救援電話 -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-4">
+                    <a href="tel:122" class="bg-[#FFFFFF] hover:bg-[#F3E9DC] border border-[#EFE5DA] rounded-2xl p-4 transition flex items-center justify-between">
+                        <div>
+                            <div class="text-xs font-bold text-[#765C4D]">埃及警察專線</div>
+                            <div class="text-2xl font-black text-[#49382F] tracking-wider">122</div>
+                            <div class="text-[11px] text-[#9B8779] mt-0.5">觀光警察：126 · 治安報案</div>
+                        </div>
+                        <span class="w-10 h-10 rounded-2xl bg-[#F6DCE1] text-[#765C4D] flex items-center justify-center text-base">
+                            <i class="fa-solid fa-shield-halved"></i>
+                        </span>
+                    </a>
+
+                    <a href="tel:123" class="bg-[#FFFFFF] hover:bg-[#F3E9DC] border border-[#EFE5DA] rounded-2xl p-4 transition flex items-center justify-between">
+                        <div>
+                            <div class="text-xs font-bold text-[#765C4D]">埃及救護車專線</div>
+                            <div class="text-2xl font-black text-[#49382F] tracking-wider">123</div>
+                            <div class="text-[11px] text-[#9B8779] mt-0.5">緊急醫療救護</div>
+                        </div>
+                        <span class="w-10 h-10 rounded-2xl bg-[#F6DCE1] text-[#765C4D] flex items-center justify-center text-base">
+                            <i class="fa-solid fa-truck-medical"></i>
+                        </span>
+                    </a>
+
+                    <a href="tel:180" class="bg-[#FFFFFF] hover:bg-[#F3E9DC] border border-[#EFE5DA] rounded-2xl p-4 transition flex items-center justify-between">
+                        <div>
+                            <div class="text-xs font-bold text-[#765C4D]">埃及消防局</div>
+                            <div class="text-2xl font-black text-[#49382F] tracking-wider">180</div>
+                            <div class="text-[11px] text-[#9B8779] mt-0.5">火警與緊急救援</div>
+                        </div>
+                        <span class="w-10 h-10 rounded-2xl bg-[#DCE6D8] text-[#49382F] flex items-center justify-center text-base">
+                            <i class="fa-solid fa-fire-extinguisher"></i>
+                        </span>
+                    </a>
+                </div>
+
+                <!-- 駐外館處 / 急難救助卡片 (支援使用者自由編輯當地窗口電話) -->
+                <div id="emergency-embassy-card" class="bg-[#FFFFFF] border border-[#EFE5DA] rounded-2xl p-4 sm:p-5">
+                    <!-- JS 動態渲染 -->
+                </div>
+            </div>
+
+            <!-- 互動式行前打包清單 (整合埃及三類清單：重要文件、行李用品、出發前確認) -->
+            <div class="cream-card p-5 sm:p-6">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                    <div>
+                        <h2 class="text-lg sm:text-xl font-black text-[#49382F] flex items-center gap-2">
+                            <span class="w-8 h-8 rounded-2xl bg-[#F3E9DC] text-[#765C4D] flex items-center justify-center"><i class="fa-solid fa-suitcase-rolling"></i></span>
+                            埃及行前準備檢查表
+                        </h2>
+                        <p class="text-xs text-[#9B8779] mt-1">涵蓋簽證、遊輪確認與防曬用品，勾選狀態會自動保存，也可自行新增項目</p>
+                    </div>
+                    <span id="checklist-progress" class="text-xs font-extrabold px-3 py-1 rounded-full bg-[#DCE6D8] text-[#49382F]">完成 0 / 0</span>
+                </div>
+
+                <div class="flex flex-wrap sm:flex-nowrap gap-2 mb-4">
+                    <select id="new-check-cat" class="px-3 py-2.5 cream-input text-xs font-bold">
+                        <option value="重要文件">📄 重要文件</option>
+                        <option value="行李與用品">🧳 行李與用品</option>
+                        <option value="出發前確認">✅ 出發前確認</option>
+                    </select>
+                    <input type="text" id="new-check-item" placeholder="新增行前準備項目（例如：埃及 e-Visa 影本）..." class="flex-1 px-4 py-2.5 cream-input text-sm" onkeypress="if(event.key==='Enter') addChecklistItem()">
+                    <button onclick="addChecklistItem()" class="px-5 py-2.5 rounded-2xl btn-cream-primary text-xs font-bold">新增</button>
+                </div>
+
+                <div id="checklist-container" class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <!-- JS 動態生成三欄分類 -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 5. 記帳與分帳 (BUDGET & SPLIT) ==================== -->
+        <section id="tab-budget" class="tab-content hidden space-y-6">
+            <!-- 總花費儀表板 (支援 EGP / USD / TWD 多幣別記帳) -->
+            <div class="bg-gradient-to-br from-[#F3E9DC] to-[#F6DCE1] border border-[#EFE5DA] rounded-[24px] p-6">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                    <span class="text-xs font-extrabold uppercase tracking-wider text-[#765C4D]">✿ EGYPT MULTI-CURRENCY EXPENSE & SPLIT TRACKER</span>
+                    <div class="flex items-center gap-2">
+                        <label class="text-xs font-bold text-[#765C4D] bg-[#FFFFFF]/80 px-3 py-1 rounded-xl border border-[#EFE5DA] flex items-center gap-1">
+                            1 EGP ≈ NT$
+                            <input type="number" step="0.01" id="rate-egp-twd" value="0.65" onchange="updateExchangeRates()" class="w-12 text-right font-black bg-transparent focus:outline-none">
+                        </label>
+                        <label class="text-xs font-bold text-[#765C4D] bg-[#FFFFFF]/80 px-3 py-1 rounded-xl border border-[#EFE5DA] flex items-center gap-1">
+                            1 USD ≈ NT$
+                            <input type="number" step="0.1" id="rate-usd-twd" value="32.5" onchange="updateExchangeRates()" class="w-12 text-right font-black bg-transparent focus:outline-none">
+                        </label>
+                        <button onclick="clearExpenses()" class="text-xs font-bold text-[#9B8779] hover:text-[#49382F] transition ml-1">清空紀錄</button>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                    <div class="bg-[#FFFFFF]/90 border border-[#EFE5DA] rounded-2xl p-4">
+                        <div class="text-xs text-[#9B8779] font-bold mb-1">累計埃及鎊支出 (EGP)</div>
+                        <div class="text-2xl sm:text-3xl font-black text-[#49382F]" id="total-egp">EGP 0</div>
+                    </div>
+                    <div class="bg-[#FFFFFF]/90 border border-[#EFE5DA] rounded-2xl p-4">
+                        <div class="text-xs text-[#9B8779] font-bold mb-1">累計美金支出 (USD)</div>
+                        <div class="text-2xl sm:text-3xl font-black text-[#49382F]" id="total-usd">US$ 0</div>
+                    </div>
+                    <div class="bg-[#FFFFFF]/90 border border-[#EFBCC5] rounded-2xl p-4">
+                        <div class="text-xs text-[#765C4D] font-bold mb-1">全部折合台幣總計 (TWD)</div>
+                        <div class="text-2xl sm:text-3xl font-black text-[#765C4D]" id="total-twd">NT$ 0</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 旅伴管理與多人分帳結算面板 -->
+            <div class="cream-card p-5 sm:p-6">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                    <div>
+                        <h3 class="text-lg font-black text-[#49382F] flex items-center gap-2">
+                            <span class="w-8 h-8 rounded-2xl bg-[#F6DCE1] text-[#765C4D] flex items-center justify-center"><i class="fa-solid fa-users"></i></span>
+                            旅伴分帳精算結算表 (統一折合台幣精算)
+                        </h3>
+                        <p class="text-xs text-[#9B8779] mt-0.5">新增同行旅伴後，無論用 EGP、USD 或 TWD 付款，系統都會自動換算並精算誰該給誰多少錢</p>
+                    </div>
+                    <button onclick="copySettlementSummary()" class="px-3.5 py-2 rounded-2xl btn-cream-pink text-xs font-bold flex items-center gap-1.5">
+                        <i class="fa-regular fa-clipboard"></i> 複製分帳結算明細
+                    </button>
+                </div>
+
+                <!-- 旅伴標籤與新增 -->
+                <div class="flex flex-wrap items-center gap-2 mb-4 pb-4 border-b border-[#EFE5DA]">
+                    <div id="members-tags" class="flex flex-wrap items-center gap-1.5">
+                        <!-- JS 動態渲染旅伴標籤 -->
+                    </div>
+                    <div class="flex items-center gap-1.5 ml-auto">
+                        <input type="text" id="new-member-input" placeholder="新增旅伴名字..." class="w-32 sm:w-40 px-3 py-1.5 cream-input text-xs" onkeypress="if(event.key==='Enter') addTripMember()">
+                        <button onclick="addTripMember()" class="px-3.5 py-1.5 rounded-2xl btn-cream-primary text-xs font-bold">
+                            + 旅伴
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 每人收支平衡與誰該給誰錢 -->
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-4">
+                    <div class="md:col-span-7">
+                        <div class="text-xs font-bold text-[#9B8779] mb-2">👥 個人墊付與應分攤明細 (NT$)：</div>
+                        <div id="member-balances-list" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                            <!-- JS 動態渲染 -->
+                        </div>
+                    </div>
+                    <div class="md:col-span-5 bg-[#FFF9F2] border border-[#EFE5DA] rounded-2xl p-4">
+                        <div class="text-xs font-black text-[#765C4D] mb-2 flex items-center gap-1.5">
+                            <i class="fa-solid fa-hand-holding-dollar"></i> 最佳轉帳結算建議
+                        </div>
+                        <div id="settlement-transfers-list" class="space-y-2 text-xs">
+                            <!-- JS 動態渲染 -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 新增一筆支出 (支援 EGP / USD / TWD 與分帳選項) -->
+            <div class="cream-card p-5 sm:p-6">
+                <h3 class="text-lg font-black text-[#49382F] mb-4 flex items-center gap-2">
+                    <i class="fa-solid fa-pen-to-square text-[#765C4D]"></i> 新增旅費支出 & 分帳設定
+                </h3>
+                <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 mb-3">
+                    <div class="sm:col-span-2">
+                        <label class="block text-xs font-bold text-[#9B8779] mb-1">日期 / 天數</label>
+                        <input type="text" id="exp-date" placeholder="Day 2" class="w-full px-3 py-2.5 cream-input text-sm">
+                    </div>
+                    <div class="sm:col-span-4">
+                        <label class="block text-xs font-bold text-[#9B8779] mb-1">項目名稱</label>
+                        <input type="text" id="exp-name" placeholder="例如：吉薩金字塔門票 / 小費" class="w-full px-3 py-2.5 cream-input text-sm">
+                    </div>
+                    <div class="sm:col-span-2">
+                        <label class="block text-xs font-bold text-[#9B8779] mb-1">幣別</label>
+                        <select id="exp-currency" class="w-full px-3 py-2.5 cream-input text-sm font-bold">
+                            <option value="EGP">EGP 埃鎊</option>
+                            <option value="USD">USD 美金</option>
+                            <option value="TWD">TWD 台幣</option>
+                        </select>
+                    </div>
+                    <div class="sm:col-span-2">
+                        <label class="block text-xs font-bold text-[#9B8779] mb-1">金額</label>
+                        <input type="number" step="0.01" id="exp-amount" placeholder="540" class="w-full px-3 py-2.5 cream-input text-sm font-bold">
+                    </div>
+                    <div class="sm:col-span-2">
+                        <label class="block text-xs font-bold text-[#9B8779] mb-1">誰先付款</label>
+                        <select id="exp-payer" class="w-full px-3 py-2.5 bg-[#F6DCE1]/50 border border-[#EFBCC5] rounded-2xl text-sm font-bold text-[#49382F] focus:outline-none">
+                            <!-- JS 動態生成 -->
+                        </select>
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-[#EFE5DA]">
+                    <div class="flex flex-wrap items-center gap-2">
+                        <span class="text-xs font-bold text-[#9B8779]">平分對象：</span>
+                        <div id="exp-split-checkboxes" class="flex flex-wrap items-center gap-2">
+                            <!-- JS 動態生成 -->
+                        </div>
+                    </div>
+                    <button onclick="addExpense()" class="w-full sm:w-auto px-6 py-2.5 rounded-2xl btn-cream-primary font-bold text-sm">
+                        <i class="fa-solid fa-plus mr-1"></i>記一筆並分帳
+                    </button>
+                </div>
+            </div>
+
+            <!-- 支出明細列表 -->
+            <div class="cream-card p-5 sm:p-6">
+                <h3 class="text-lg font-black text-[#49382F] mb-4">消費與分帳明細紀錄</h3>
+                <div id="expense-list" class="space-y-2.5">
+                    <!-- JS 動態生成 -->
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- 韓系燕麥米色 Footer -->
+    <footer class="bg-[#F3E9DC] border-t border-[#EFE5DA] mt-10 py-8 px-4">
+        <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-2xl bg-[#FFF9F2] border border-[#EFE5DA] flex items-center justify-center shrink-0">
+                    <svg class="w-6 h-6 doodle-svg" viewBox="0 0 28 28" fill="none">
+                        <path d="M14 23C14 23 6 17.5 6 11.5C6 8.8 8.1 6.8 10.6 6.8C12.2 6.8 13.4 7.6 14 8.7C14.6 7.6 15.8 6.8 17.4 6.8C19.9 6.8 22 8.8 22 11.5C22 17.5 14 23 14 23Z" fill="#F6DCE1"/>
+                        <path d="M11 12.5C11.8 13.5 13.2 13.5 14 12.5" stroke="#765C4D"/>
+                    </svg>
+                </div>
+                <div>
+                    <div class="text-sm font-black text-[#49382F]">EGYPT 2027 TRAVEL JOURNAL · MADE WITH ♡</div>
+                    <p class="text-xs text-[#9B8779]">願這趟穿越千年的埃及之旅，成為往後想起仍會微笑的美好回憶 ♡</p>
+                </div>
+            </div>
+            <div class="flex items-center gap-2 text-xs font-bold text-[#765C4D]">
+                <button onclick="switchMainTab('itinerary'); window.scrollTo({top:0, behavior:'smooth'})" class="px-3.5 py-2 rounded-2xl bg-[#FFF9F2] border border-[#EFE5DA] hover:bg-[#F6DCE1] transition">
+                    回到頂部 ↑
+                </button>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== 互動彈出視窗區 (MODALS) ==================== -->
+
+    <!-- 1. 阿拉伯語 / 翻譯大字卡放大展示 Modal -->
+    <div id="phrase-big-modal" class="fixed inset-0 z-50 hidden bg-[#49382F]/50 backdrop-blur-xs flex items-center justify-center p-4" onclick="if(event.target===this) this.classList.add('hidden')">
+        <div class="bg-[#FFF9F2] border-2 border-[#EFE5DA] rounded-[28px] max-w-md w-full p-6 text-center shadow-xl">
+            <span id="modal-category" class="inline-block px-3 py-1 rounded-full bg-[#F6DCE1] text-[#49382F] text-xs font-bold mb-3">日常問候</span>
+            <p id="modal-zh" class="text-sm text-[#9B8779] font-bold mb-2">中文意思</p>
+            <div class="bg-[#FFFFFF] border border-[#EFE5DA] rounded-2xl p-5 my-3">
+                <p id="modal-target" dir="auto" class="text-3xl sm:text-4xl font-black text-[#49382F] leading-snug break-words">مرحباً</p>
+            </div>
+            <p id="modal-pron" class="text-xs text-[#765C4D] mb-5">發音提示</p>
+            <div class="flex items-center justify-center gap-2.5">
+                <button onclick="copyCurrentModalPhrase()" class="flex-1 py-3 rounded-2xl btn-cream-pink font-bold text-sm flex items-center justify-center gap-1.5">
+                    <i class="fa-regular fa-copy"></i> 複製文字
+                </button>
+                <button onclick="document.getElementById('phrase-big-modal').classList.add('hidden')" class="flex-1 py-3 rounded-2xl btn-cream-primary font-bold text-sm">
+                    關閉大字卡
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 2. 新增 / 編輯「單一行程項目」Modal -->
+    <div id="item-modal" class="fixed inset-0 z-50 hidden bg-[#49382F]/50 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto" onclick="if(event.target===this) closeItemModal()">
+        <div class="bg-[#FFF9F2] border-2 border-[#EFE5DA] rounded-[28px] max-w-lg w-full p-6 my-8 shadow-xl">
+            <div class="flex items-center justify-between mb-4">
+                <h3 id="item-modal-title" class="text-lg font-black text-[#49382F]">✿ 新增行程項目</h3>
+                <button onclick="closeItemModal()" class="w-8 h-8 rounded-full bg-[#F3E9DC] text-[#765C4D] flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <form onsubmit="saveItemForm(event)" class="space-y-3.5">
+                <input type="hidden" id="edit-item-id">
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold text-[#765C4D] mb-1">時間 / 時段 *</label>
+                        <input type="text" id="edit-item-time" required placeholder="例如：09:00 或 上午" class="w-full px-3.5 py-2.5 cream-input text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-[#765C4D] mb-1">分類標籤</label>
+                        <select id="edit-item-tag" class="w-full px-3.5 py-2.5 cream-input text-sm">
+                            <option value="古文明">古文明</option>
+                            <option value="神殿巡禮">神殿巡禮</option>
+                            <option value="遊輪日">遊輪日</option>
+                            <option value="移動日">移動日</option>
+                            <option value="美食">美食</option>
+                            <option value="購物市集">購物市集</option>
+                            <option value="住宿">住宿</option>
+                        </select>
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-[#765C4D] mb-1">行程標題 *</label>
+                    <input type="text" id="edit-item-title" required placeholder="例如：吉薩金字塔群・人面獅身像" class="w-full px-3.5 py-2.5 cream-input text-sm">
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold text-[#765C4D] mb-1">地圖搜尋關鍵字 (英文/阿文地標)</label>
+                        <input type="text" id="edit-item-map" placeholder="例如：Giza Necropolis" class="w-full px-3.5 py-2.5 cream-input text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-[#765C4D] mb-1">住宿 / 交通 / 預算備註</label>
+                        <input type="text" id="edit-item-cost" placeholder="例如：住宿：開羅｜包車" class="w-full px-3.5 py-2.5 cream-input text-sm">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-[#765C4D] mb-1">詳細說明</label>
+                    <textarea id="edit-item-desc" rows="2" placeholder="輸入景點特色、遊輪安排或導覽重點..." class="w-full px-3.5 py-2.5 cream-input text-sm"></textarea>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-[#765C4D] mb-1">貼心小提醒 (Tip)</label>
+                    <input type="text" id="edit-item-tip" placeholder="例如：防曬、帽子、飲用水與舒適步行鞋" class="w-full px-3.5 py-2.5 cream-input text-sm">
+                </div>
+
+                <!-- 照片上傳與網址區塊 -->
+                <div class="p-3.5 rounded-2xl bg-[#F3E9DC]/60 border border-[#EFE5DA] space-y-2.5">
+                    <label class="block text-xs font-bold text-[#49382F]">📸 行程照片 (選填，支援手機相簿上傳或貼上圖片網址)</label>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <label class="px-3.5 py-2 rounded-xl btn-cream-secondary text-xs font-bold cursor-pointer flex items-center gap-1.5">
+                            <i class="fa-solid fa-image"></i> 選擇本機 / 手機照片
+                            <input type="file" accept="image/*" onchange="handleItemPhotoUpload(event)" class="hidden">
+                        </label>
+                        <input type="text" id="edit-item-photo-url" oninput="previewItemPhotoUrl(this.value)" placeholder="或貼上圖片網址 https://..." class="flex-1 min-w-[160px] px-3 py-2 bg-[#FFFFFF] border border-[#EFE5DA] rounded-xl text-xs text-[#49382F] focus:outline-none">
+                    </div>
+                    <div id="item-photo-preview-box" class="hidden relative mt-2">
+                        <img id="item-photo-preview-img" src="" alt="行程照片預覽" class="w-full h-36 object-cover rounded-xl border border-[#EFE5DA]">
+                        <button type="button" onclick="clearItemPhoto()" class="absolute top-2 right-2 px-2.5 py-1 rounded-xl bg-[#49382F]/80 text-white text-xs font-bold">
+                            移除照片
+                        </button>
+                    </div>
+                </div>
+
+                <div class="flex justify-end gap-2 pt-2">
+                    <button type="button" onclick="closeItemModal()" class="px-4 py-2.5 rounded-2xl btn-cream-secondary text-xs font-bold">取消</button>
+                    <button type="submit" class="px-5 py-2.5 rounded-2xl btn-cream-primary text-xs font-bold">儲存行程</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- 3. 編輯「當日日期與主題」Modal -->
+    <div id="day-meta-modal" class="fixed inset-0 z-50 hidden bg-[#49382F]/50 backdrop-blur-xs flex items-center justify-center p-4" onclick="if(event.target===this) closeDayMetaModal()">
+        <div class="bg-[#FFF9F2] border-2 border-[#EFE5DA] rounded-[28px] max-w-md w-full p-6 shadow-xl">
+            <h3 class="text-lg font-black text-[#49382F] mb-4">✎ 編輯當日日期與主題</h3>
+            <form onsubmit="saveDayMetaForm(event)" class="space-y-3.5">
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold text-[#765C4D] mb-1">日期 / 階段 *</label>
+                        <input type="text" id="edit-day-date" required placeholder="例如：抵達日 或 10/01" class="w-full px-3.5 py-2.5 cream-input text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-[#765C4D] mb-1">膠囊短標題 *</label>
+                        <input type="text" id="edit-day-short-title" required placeholder="例如：吉薩金字塔" class="w-full px-3.5 py-2.5 cream-input text-sm">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-[#765C4D] mb-1">當日主題標題 *</label>
+                    <input type="text" id="edit-day-title" required class="w-full px-3.5 py-2.5 cream-input text-sm">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-[#765C4D] mb-1">當日行程重點簡介</label>
+                    <textarea id="edit-day-summary" rows="3" class="w-full px-3.5 py-2.5 cream-input text-sm"></textarea>
+                </div>
+                <div class="flex justify-end gap-2 pt-2">
+                    <button type="button" onclick="closeDayMetaModal()" class="px-4 py-2.5 rounded-2xl btn-cream-secondary text-xs font-bold">取消</button>
+                    <button type="submit" class="px-5 py-2.5 rounded-2xl btn-cream-primary text-xs font-bold">儲存修改</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- 4. 編輯「旅程總覽」Modal -->
+    <div id="overview-modal" class="fixed inset-0 z-50 hidden bg-[#49382F]/50 backdrop-blur-xs flex items-center justify-center p-4" onclick="if(event.target===this) closeOverviewModal()">
+        <div class="bg-[#FFF9F2] border-2 border-[#EFE5DA] rounded-[28px] max-w-md w-full p-6 shadow-xl">
+            <h3 class="text-lg font-black text-[#49382F] mb-4">✿ 編輯旅程總覽資訊</h3>
+            <form onsubmit="saveOverviewForm(event)" class="space-y-3">
+                <div>
+                    <label class="block text-xs font-bold text-[#765C4D] mb-1">主視覺標題</label>
+                    <input type="text" id="ov-title" required class="w-full px-3.5 py-2 cream-input text-sm">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-[#765C4D] mb-1">副標簡介</label>
+                    <textarea id="ov-desc" rows="2" class="w-full px-3.5 py-2 cream-input text-sm"></textarea>
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold text-[#765C4D] mb-1">旅行日期</label>
+                        <input type="text" id="ov-date" placeholder="例如：2027/02/10 – 02/20" class="w-full px-3.5 py-2 cream-input text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-[#765C4D] mb-1">旅行天數</label>
+                        <input type="text" id="ov-days" placeholder="11 天 9 夜" class="w-full px-3.5 py-2 cream-input text-sm">
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold text-[#765C4D] mb-1">主要路線</label>
+                        <input type="text" id="ov-route" placeholder="開羅 → 阿斯旺 → 路克索" class="w-full px-3.5 py-2 cream-input text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-[#765C4D] mb-1">匯率 / 氣候備註</label>
+                        <input type="text" id="ov-note" placeholder="乾燥晴朗 · EGP/USD" class="w-full px-3.5 py-2 cream-input text-sm">
+                    </div>
+                </div>
+                <div class="flex justify-end gap-2 pt-2">
+                    <button type="button" onclick="closeOverviewModal()" class="px-4 py-2 rounded-2xl btn-cream-secondary text-xs font-bold">取消</button>
+                    <button type="submit" class="px-5 py-2 rounded-2xl btn-cream-primary text-xs font-bold">儲存總覽</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- 5. 新增 / 編輯「航班」Modal -->
+    <div id="flight-modal" class="fixed inset-0 z-50 hidden bg-[#49382F]/50 backdrop-blur-xs flex items-center justify-center p-4" onclick="if(event.target===this) closeFlightModal()">
+        <div class="bg-[#FFF9F2] border-2 border-[#EFE5DA] rounded-[28px] max-w-md w-full p-6 shadow-xl">
+            <h3 id="flight-modal-title" class="text-lg font-black text-[#49382F] mb-4">✈️ 編輯航班資訊</h3>
+            <form onsubmit="saveFlightForm(event)" class="space-y-3">
+                <input type="hidden" id="edit-flight-id">
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold text-[#765C4D] mb-1">航段標籤</label>
+                        <input type="text" id="edit-flight-badge" placeholder="國際去程 / 埃及國內線" class="w-full px-3 py-2 cream-input text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-[#765C4D] mb-1">航空公司與班號</label>
+                        <input type="text" id="edit-flight-airline" placeholder="埃及航空 MS961" class="w-full px-3 py-2 cream-input text-sm">
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold text-[#765C4D] mb-1">出發時間 / 日期</label>
+                        <input type="text" id="edit-flight-dep-time" placeholder="待填" class="w-full px-3 py-2 cream-input text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-[#765C4D] mb-1">出發機場</label>
+                        <input type="text" id="edit-flight-dep-airport" placeholder="TPE 台灣" class="w-full px-3 py-2 cream-input text-sm">
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold text-[#765C4D] mb-1">抵達時間 / 日期</label>
+                        <input type="text" id="edit-flight-arr-time" placeholder="待填" class="w-full px-3 py-2 cream-input text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-[#765C4D] mb-1">抵達機場</label>
+                        <input type="text" id="edit-flight-arr-airport" placeholder="CAI 開羅" class="w-full px-3 py-2 cream-input text-sm">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-[#765C4D] mb-1">訂位代號 / 行李額度 / 轉機備註</label>
+                    <input type="text" id="edit-flight-note" placeholder="訂位代號、行李額度與轉機資訊可直接修改" class="w-full px-3 py-2 cream-input text-sm">
+                </div>
+                <div class="flex justify-end gap-2 pt-2">
+                    <button type="button" onclick="closeFlightModal()" class="px-4 py-2 rounded-2xl btn-cream-secondary text-xs font-bold">取消</button>
+                    <button type="submit" class="px-5 py-2 rounded-2xl btn-cream-primary text-xs font-bold">儲存航班</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- 6. 新增 / 編輯「住宿 / 遊輪」Modal -->
+    <div id="hotel-modal" class="fixed inset-0 z-50 hidden bg-[#49382F]/50 backdrop-blur-xs flex items-center justify-center p-4" onclick="if(event.target===this) closeHotelModal()">
+        <div class="bg-[#FFF9F2] border-2 border-[#EFE5DA] rounded-[28px] max-w-md w-full p-6 shadow-xl">
+            <h3 id="hotel-modal-title" class="text-lg font-black text-[#49382F] mb-4">🏨 編輯住宿 / 遊輪資訊</h3>
+            <form onsubmit="saveHotelForm(event)" class="space-y-3">
+                <input type="hidden" id="edit-hotel-id">
+                <div>
+                    <label class="block text-xs font-bold text-[#765C4D] mb-1">晚數 / 城市階段</label>
+                    <input type="text" id="edit-hotel-nights" placeholder="Night 01–03 (3晚) · 開羅" class="w-full px-3 py-2 cream-input text-sm">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-[#765C4D] mb-1">飯店 / 遊輪名稱 *</label>
+                    <input type="text" id="edit-hotel-name" required placeholder="開羅住宿｜飯店名稱待填" class="w-full px-3 py-2 cream-input text-sm">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-[#765C4D] mb-1">Google Maps 搜尋地址 / 地標</label>
+                    <input type="text" id="edit-hotel-map" placeholder="例如：Cairo Marriott Hotel" class="w-full px-3 py-2 cream-input text-sm">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-[#765C4D] mb-1">訂房編號 / 艙房 / 登船碼頭備註</label>
+                    <textarea id="edit-hotel-desc" rows="2" placeholder="飯店地址、訂房編號或遊輪登船資訊..." class="w-full px-3 py-2 cream-input text-sm"></textarea>
+                </div>
+                <div class="flex justify-end gap-2 pt-2">
+                    <button type="button" onclick="closeHotelModal()" class="px-4 py-2 rounded-2xl btn-cream-secondary text-xs font-bold">取消</button>
+                    <button type="submit" class="px-5 py-2 rounded-2xl btn-cream-primary text-xs font-bold">儲存住宿</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- 7. 新增 / 編輯「埃及必吃美食」Modal -->
+    <div id="food-modal" class="fixed inset-0 z-50 hidden bg-[#49382F]/50 backdrop-blur-xs flex items-center justify-center p-4" onclick="if(event.target===this) closeFoodModal()">
+        <div class="bg-[#FFF9F2] border-2 border-[#EFE5DA] rounded-[28px] max-w-md w-full p-6 shadow-xl">
+            <h3 id="food-modal-title" class="text-lg font-black text-[#49382F] mb-4">🍽️ 新增埃及美食</h3>
+            <form onsubmit="saveFoodForm(event)" class="space-y-3">
+                <input type="hidden" id="edit-food-id">
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold text-[#765C4D] mb-1">美食分類</label>
+                        <select id="edit-food-cat" class="w-full px-3 py-2 cream-input text-sm">
+                            <option value="main">經典主食</option>
+                            <option value="meat">烤肉料理</option>
+                            <option value="snack">街頭小吃</option>
+                            <option value="drink">飲品甜點</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-[#765C4D] mb-1">所在城市 / 區域</label>
+                        <input type="text" id="edit-food-area" placeholder="開羅 / 路克索 / 全埃及" class="w-full px-3 py-2 cream-input text-sm">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-[#765C4D] mb-1">美食名稱 *</label>
+                    <input type="text" id="edit-food-name" required placeholder="庫莎麗 Koshari" class="w-full px-3 py-2 cream-input text-sm">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-[#765C4D] mb-1">預估價位 / 備註</label>
+                    <input type="text" id="edit-food-price" placeholder="約 EGP 50–100" class="w-full px-3 py-2 cream-input text-sm">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-[#765C4D] mb-1">特色推薦說明</label>
+                    <textarea id="edit-food-desc" rows="2" placeholder="食材介紹與注意事項..." class="w-full px-3 py-2 cream-input text-sm"></textarea>
+                </div>
+                <div class="flex justify-end gap-2 pt-2">
+                    <button type="button" onclick="closeFoodModal()" class="px-4 py-2 rounded-2xl btn-cream-secondary text-xs font-bold">取消</button>
+                    <button type="submit" class="px-5 py-2 rounded-2xl btn-cream-primary text-xs font-bold">儲存美食</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- 8. 新增 / 編輯「阿拉伯語會話句」Modal -->
+    <div id="phrase-modal" class="fixed inset-0 z-50 hidden bg-[#49382F]/50 backdrop-blur-xs flex items-center justify-center p-4" onclick="if(event.target===this) closePhraseModal()">
+        <div class="bg-[#FFF9F2] border-2 border-[#EFE5DA] rounded-[28px] max-w-md w-full p-6 shadow-xl">
+            <h3 id="phrase-modal-title" class="text-lg font-black text-[#49382F] mb-4">🗣️ 新增阿拉伯語會話卡</h3>
+            <form onsubmit="savePhraseForm(event)" class="space-y-3">
+                <input type="hidden" id="edit-phrase-idx">
+                <div>
+                    <label class="block text-xs font-bold text-[#765C4D] mb-1">情境分類</label>
+                    <input type="text" id="edit-phrase-cat" placeholder="例如：日常問候 / 購物殺價 / 交通救援" class="w-full px-3 py-2 cream-input text-sm">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-[#765C4D] mb-1">中文意思 *</label>
+                    <input type="text" id="edit-phrase-zh" required placeholder="例如：謝謝" class="w-full px-3 py-2 cream-input text-sm">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-[#765C4D] mb-1">阿拉伯文 / 英文句子 *</label>
+                    <input type="text" id="edit-phrase-target" dir="auto" required placeholder="例如：شكراً (Thank you)" class="w-full px-3 py-2 cream-input text-sm">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-[#765C4D] mb-1">羅馬拼音 / 發音提示</label>
+                    <input type="text" id="edit-phrase-pron" placeholder="例如：Shukran" class="w-full px-3 py-2 cream-input text-sm">
+                </div>
+                <div class="flex justify-end gap-2 pt-2">
+                    <button type="button" onclick="closePhraseModal()" class="px-4 py-2 rounded-2xl btn-cream-secondary text-xs font-bold">取消</button>
+                    <button type="submit" class="px-5 py-2 rounded-2xl btn-cream-primary text-xs font-bold">儲存會話卡</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- 9. 編輯「駐外聯絡與當地緊急救援」Modal -->
+    <div id="emergency-modal" class="fixed inset-0 z-50 hidden bg-[#49382F]/50 backdrop-blur-xs flex items-center justify-center p-4" onclick="if(event.target===this) closeEmergencyModal()">
+        <div class="bg-[#FFF9F2] border-2 border-[#EFE5DA] rounded-[28px] max-w-md w-full p-6 shadow-xl">
+            <h3 class="text-lg font-black text-[#49382F] mb-4">✆ 編輯當地聯繫窗口與保險電話</h3>
+            <form onsubmit="saveEmergencyForm(event)" class="space-y-3">
+                <div>
+                    <label class="block text-xs font-bold text-[#765C4D] mb-1">駐外管處 / 聯繫窗口標題</label>
+                    <input type="text" id="em-title" required class="w-full px-3 py-2 cream-input text-sm">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-[#765C4D] mb-1">主要急難救助電話</label>
+                    <input type="text" id="em-phone1" placeholder="+886-800-085-095" class="w-full px-3 py-2 cream-input text-sm">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-[#765C4D] mb-1">埃及當地導遊 / 領隊 / 保險公司聯絡電話</label>
+                    <input type="text" id="em-phone2" placeholder="出發前請填入當地導遊或旅平險緊急專線" class="w-full px-3 py-2 cream-input text-sm">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-[#765C4D] mb-1">備註說明</label>
+                    <textarea id="em-note" rows="2" class="w-full px-3 py-2 cream-input text-sm"></textarea>
+                </div>
+                <div class="flex justify-end gap-2 pt-2">
+                    <button type="button" onclick="closeEmergencyModal()" class="px-4 py-2 rounded-2xl btn-cream-secondary text-xs font-bold">取消</button>
+                    <button type="submit" class="px-5 py-2 rounded-2xl btn-cream-primary text-xs font-bold">儲存緊急聯絡</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- 10. 照片全螢幕大圖預覽燈箱 -->
+    <div id="photo-lightbox" class="fixed inset-0 z-50 hidden bg-[#49382F]/80 backdrop-blur-xs flex items-center justify-center p-4" onclick="this.classList.add('hidden')">
+        <div class="max-w-3xl w-full text-center">
+            <img id="lightbox-img" src="" alt="行程大圖" class="max-h-[80vh] mx-auto rounded-3xl border-4 border-[#FFF9F2] shadow-2xl object-contain">
+            <p id="lightbox-caption" class="text-white text-sm font-bold mt-3"></p>
+        </div>
+    </div>
+
+    <!-- 11. 自訂確認對話框 (取代 confirm()) -->
+    <div id="confirm-modal" class="fixed inset-0 z-50 hidden bg-[#49382F]/50 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-[#FFF9F2] border-2 border-[#EFE5DA] rounded-[28px] max-w-sm w-full p-6 text-center shadow-xl">
+            <div class="w-12 h-12 rounded-2xl bg-[#F6DCE1] text-[#765C4D] flex items-center justify-center mx-auto mb-3 text-xl">
+                <i class="fa-solid fa-circle-question"></i>
+            </div>
+            <h4 id="confirm-title" class="text-base font-black text-[#49382F] mb-1.5">確定執行此操作？</h4>
+            <p id="confirm-desc" class="text-xs text-[#9B8779] mb-5">此操作無法復原</p>
+            <div class="flex gap-2.5">
+                <button onclick="closeConfirmModal()" class="flex-1 py-2.5 rounded-2xl btn-cream-secondary text-xs font-bold">取消</button>
+                <button id="confirm-ok-btn" class="flex-1 py-2.5 rounded-2xl btn-cream-primary text-xs font-bold">確定執行</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 底部輕提示 Toast -->
+    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 hidden px-5 py-3 rounded-full bg-[#49382F] text-[#FFF9F2] text-xs font-bold shadow-lg flex items-center gap-2 transition-all">
+        <span id="toast-icon">✿</span>
+        <span id="toast-msg">提示訊息</span>
+    </div>
+
+    <script>
+        // ==================== 預設資料集 (埃及 11 天 9 夜古文明探索之旅) ====================
+        const defaultOverviewData = {
+            title: '埃及 11 天 9 夜・古文明探索之旅',
+            desc: '穿越千年神殿、凝望金字塔與尼羅河日落，把每一段旅程收藏成自己的故事。日期、景點、交通與內容皆可自由調整 ♡',
+            date: '日期待確認 (點擊編輯)',
+            days: '11 天 9 夜',
+            route: '開羅 → 阿斯旺 → 尼羅河遊輪 → 路克索 → 開羅',
+            note: 'EGP / USD / TWD 多幣別記帳'
+        };
+
+        const defaultItineraryData = [
+            {
+                day: 1,
+                date: 'DAY 01 · 抵達日',
+                shortTitle: '啟程開羅',
+                title: 'Day 1｜台灣 ✈ 開羅｜啟程埃及',
+                summary: '搭乘國際航班前往埃及開羅，辦理入境、領取行李與換匯，前往飯店休息調整時差。',
+                items: [
+                    { id: 'eg-d1-1', time: '移動日', tag: '移動日', title: '台灣 ✈ 開羅國際機場 (CAI) 入境與接機', mapQuery: 'Cairo International Airport', cost: '住宿：開羅｜機場接送', desc: '搭乘國際航班抵達開羅，辦理落地簽 / 出示 e-Visa 入境、領取行李與換匯（建議準備美金小鈔換埃鎊），搭車前往飯店休息。', tip: '確認簽證、入境文件、網卡開通與接機聯絡資訊。', photo: '' }
+                ]
+            },
+            {
+                day: 2,
+                date: 'DAY 02 · 開羅',
+                shortTitle: '吉薩金字塔',
+                title: 'Day 2｜吉薩金字塔群・人面獅身像',
+                summary: '走訪世界七大奇蹟吉薩金字塔群與人面獅身像，安排金字塔景觀餐廳午餐。',
+                items: [
+                    { id: 'eg-d2-1', time: '上午', tag: '古文明', title: '吉薩金字塔群 (胡夫、卡夫拉、孟卡拉金字塔)', mapQuery: 'Giza Necropolis', cost: '住宿：開羅｜包車 / 當地導覽', desc: '近距離仰望壯觀的三大金字塔，走訪全景展望點拍攝三座金字塔同框經典照片。', tip: '防曬、遮陽帽、太陽眼鏡、充足飲用水與舒適好走的步行鞋。', photo: '' },
+                    { id: 'eg-d2-2', time: '午後', tag: '古文明', title: '人面獅身像 (Great Sphinx) & 金字塔景觀午餐', mapQuery: 'Great Sphinx of Giza', cost: '景觀餐廳午餐', desc: '近距離欣賞守護金字塔數千年的獅身人面像，並於面向金字塔的景觀餐廳享用午餐。', tip: '景區內騎駱駝或拍照前務必先談妥明確價格與幣別，避免臨時爭議。', photo: '' }
+                ]
+            },
+            {
+                day: 3,
+                date: 'DAY 03 · 開羅',
+                shortTitle: '埃及博物館',
+                title: 'Day 3｜埃及博物館・老開羅與哈利利市集',
+                summary: '參觀古埃及文物珍藏，漫步老開羅宗教街區與傳統市集，感受城市日常與香料氣味。',
+                items: [
+                    { id: 'eg-d3-1', time: '上午', tag: '古文明', title: '埃及博物館 (Egyptian Museum) / 大埃及博物館', mapQuery: 'The Egyptian Museum in Cairo', cost: '住宿：開羅｜市區包車 / 計程車', desc: '欣賞圖坦卡門黃金面具、法老雕像與珍貴古埃及文物收藏，深入了解古埃及歷史脈絡。', tip: '博物館開放時間與展區規定請於出發前再次確認。', photo: '' },
+                    { id: 'eg-d3-2', time: '下午', tag: '購物市集', title: '老開羅歷史街區 & 哈利利市集 (Khan el-Khalili)', mapQuery: 'Khan el-Khalili', cost: '自由散策・採買紀念品', desc: '漫步懸空教堂等老開羅文化街區，傍晚逛千年歷史的哈利利市集，品嚐薄荷茶與挑選香料工藝品。', tip: '在市集購物記得適度議價，並留意隨身背包財物。', photo: '' }
+                ]
+            },
+            {
+                day: 4,
+                date: 'DAY 04 · 阿斯旺',
+                shortTitle: '飛往阿斯旺',
+                title: 'Day 4｜開羅 ✈ 阿斯旺・尼羅河風光',
+                summary: '搭乘國內線前往南部城市阿斯旺，參觀未完成方尖碑或努比亞博物館，傍晚欣賞尼羅河風帆船夕陽。',
+                items: [
+                    { id: 'eg-d4-1', time: '上午', tag: '移動日', title: '搭乘國內線航班前往阿斯旺 (ASW)', mapQuery: 'Aswan International Airport', cost: '住宿：阿斯旺｜國內航班 / 接送', desc: '前往開羅機場國內航廈搭機飛往阿斯旺，抵達後專車接送展開南部古蹟巡禮。', tip: '國內航班行李重量規定與接送時間需提前確認。', photo: '' },
+                    { id: 'eg-d4-2', time: '下午', tag: '神殿巡禮', title: '未完成方尖碑 / 菲萊神殿 & 尼羅河日落風光', mapQuery: 'Philae Temple Aswan', cost: '包車 / 渡船', desc: '參觀巨大的未完成方尖碑採石場或水上的菲萊神殿，傍晚在尼羅河畔欣賞三角風帆船與金色日落。', tip: '南部日照較強，傍晚河風涼爽建議帶件薄長袖。', photo: '' }
+                ]
+            },
+            {
+                day: 5,
+                date: 'DAY 05 · 阿斯旺',
+                shortTitle: '阿布辛貝神殿',
+                title: 'Day 5｜阿布辛貝神殿・登上尼羅河遊輪',
+                summary: '凌晨出發前往震撼人心的阿布辛貝神殿，返回阿斯旺後登上尼羅河遊輪，享受船上晚餐與夜景。',
+                items: [
+                    { id: 'eg-d5-1', time: '04:30', tag: '神殿巡禮', title: '阿布辛貝神殿 (Abu Simbel Temples) 一日遊', mapQuery: 'Abu Simbel Temples', cost: '遊覽車 / 專車接駁', desc: '拉美西斯二世建造的巨型岩窟神殿與納賽爾湖畔風光，感受人類史上最偉大的古蹟遷移奇蹟。', tip: '阿布辛貝單程車程約 3.5 小時，出發時間非常早，可請飯店準備早餐餐盒。', photo: '' },
+                    { id: 'eg-d5-2', time: '下午', tag: '遊輪日', title: '返回阿斯旺・登上尼羅河遊輪 Check-in', mapQuery: 'Aswan Nile Cruise Dock', cost: '住宿：尼羅河遊輪 (含三餐)', desc: '辦理遊輪登船手續，在甲板吹風休息，晚上享用遊輪自助晚餐並欣賞河岸夜景。', tip: '登船時確認船名、碼頭位置與遊輪每日導覽集合公告。', photo: '' }
+                ]
+            },
+            {
+                day: 6,
+                date: 'DAY 06 · 遊輪',
+                shortTitle: '康翁波神殿',
+                title: 'Day 6｜康翁波神殿・尼羅河悠閒航行',
+                summary: '參觀獨特的雙神殿「康翁波神殿」，沿尼羅河緩緩航行，欣賞河岸綠洲村落與日落。',
+                items: [
+                    { id: 'eg-d6-1', time: '全日', tag: '遊輪日', title: '康翁波神殿 (Temple of Kom Ombo) & 鱷魚木乃伊博物館', mapQuery: 'Temple of Kom Ombo', cost: '住宿：尼羅河遊輪｜遊輪靠岸步行', desc: '參觀同時供奉鱷魚神索貝克與老鷹神荷魯斯的對稱雙神殿，接著繼續沿尼羅河航行享受甲板下午茶。', tip: '確認遊輪靠岸時間及導覽集合地點，準時返回船上避免錯過開船。', photo: '' }
+                ]
+            },
+            {
+                day: 7,
+                date: 'DAY 07 · 遊輪',
+                shortTitle: '艾德芙神殿',
+                title: 'Day 7｜艾德芙神殿・航向古都路克索',
+                summary: '參觀全埃及保存最完整的艾德芙荷魯斯神殿，午後繼續北上航行並通過伊斯納水閘。',
+                items: [
+                    { id: 'eg-d7-1', time: '全日', tag: '古文明', title: '艾德芙神殿 (Temple of Edfu) & 航向路克索', mapQuery: 'Temple of Horus Edfu', cost: '住宿：尼羅河遊輪｜馬車 / 遊輪', desc: '搭乘馬車前往保存極為完好的艾德芙荷魯斯神殿，午後在遊輪甲板欣賞尼羅河兩岸田園與夕陽。', tip: '搭乘馬車前與導遊或車夫確認費用與小費標準，避免臨時加價。', photo: '' }
+                ]
+            },
+            {
+                day: 8,
+                date: 'DAY 08 · 路克索',
+                shortTitle: '帝王谷・西岸',
+                title: 'Day 8｜路克索西岸：帝王谷・哈姬蘇女王神殿',
+                summary: '探索法老長眠的帝王谷彩繪墓室、哈姬蘇女王神殿與孟儂巨像，清晨可選配熱氣球體驗。',
+                items: [
+                    { id: 'eg-d8-1', time: '清晨/上午', tag: '古文明', title: '帝王谷 (Valley of the Kings) & 哈姬蘇女王神殿', mapQuery: 'Valley of the Kings Luxor', cost: '住宿：路克索｜包車 / 導覽', desc: '清晨可依天候與安全狀況體驗路克索熱氣球俯瞰尼羅河日出，上午走訪帝王谷墓室、女王神殿與孟儂巨像。', tip: '墓室內部較悶熱且有拍照規定，請遵守現場指示。', photo: '' }
+                ]
+            },
+            {
+                day: 9,
+                date: 'DAY 09 · 回開羅',
+                shortTitle: '卡納克神殿',
+                title: 'Day 9｜路克索東岸：卡納克神殿・飛返開羅',
+                summary: '震撼穿梭於卡納克神殿巨型石柱群與路克索神殿，依航班時間搭機返回開羅。',
+                items: [
+                    { id: 'eg-d9-1', time: '上午', tag: '神殿巡禮', title: '卡納克神殿 (Karnak Temple) & 路克索神殿', mapQuery: 'Karnak Temple Luxor', cost: '東岸古蹟巡禮', desc: '走進世界最大的神殿建築群，仰望 134 根巨型紙莎草石柱廳與方尖碑，感受古埃及建築巔峰。', tip: '上午陽光漸強，建議一早開門時前往光影最美也較涼爽。', photo: '' },
+                    { id: 'eg-d9-2', time: '下午/晚間', tag: '移動日', title: '路克索 ✈ 開羅 (國內線航班)', mapQuery: 'Luxor International Airport', cost: '住宿：開羅｜國內航班 / 接送', desc: '前往路克索機場搭機返回開羅，入住機場或市區飯店休息。', tip: '預留交通與機場安檢報到緩衝時間。', photo: '' }
+                ]
+            },
+            {
+                day: 10,
+                date: 'DAY 10 · 開羅',
+                shortTitle: '開羅自由行',
+                title: 'Day 10｜開羅市區自由活動・伴手禮採買',
+                summary: '依回程班機時間安排市區咖啡廳散策、香精、紙莎草畫與椰棗伴手禮採買，整理行李。',
+                items: [
+                    { id: 'eg-d10-1', time: '全天', tag: '購物市集', title: '開羅市區散策 & 伴手禮最後採買', mapQuery: 'Zamalek Cairo', cost: '住宿：開羅 / 機上｜自由安排', desc: '可前往扎馬萊克 (Zamalek) 文青區逛選物咖啡廳，或採買埃及香精、天然海綿、椰棗與棉織品，回飯店整理行李。', tip: '確認退稅單據、托運行李重量上限與隔日機場接送時間。', photo: '' }
+                ]
+            },
+            {
+                day: 11,
+                date: 'DAY 11 · 回程日',
+                shortTitle: '滿載返家',
+                title: 'Day 11｜開羅 ✈ 台灣｜滿載回憶返家',
+                summary: '前往開羅國際機場辦理登機手續，搭乘國際航班返台，結束難忘的埃及 11 天 9 夜古文明旅程。',
+                items: [
+                    { id: 'eg-d11-1', time: '返程', tag: '移動日', title: '開羅國際機場 (CAI) ✈ 台灣', mapQuery: 'Cairo International Airport', cost: '機場接送 / 國際航班', desc: '提前 3 小時抵達開羅機場辦理行李托運、出境安檢與登機，平安飛返台灣。', tip: '護照、登機證、手機與隨身重要物品再次清點，剩餘埃鎊可於機場花完。', photo: '' }
+                ]
+            }
+        ];
+
+        const defaultFlightsData = [
+            { id: 'eg-fl-1', badge: '國際去程 · DAY 01', airline: '待填 (點擊編輯)', depTime: '待填', depAirport: 'TPE 台灣', arrTime: '待填', arrAirport: 'CAI 開羅', note: '訂位代號、轉機資訊與托運行李額度可直接點右上角鉛筆修改' },
+            { id: 'eg-fl-2', badge: '埃及國內線 · DAY 04', airline: '待填 (點擊編輯)', depTime: '待填', depAirport: 'CAI 開羅', arrTime: '待填', arrAirport: 'ASW 阿斯旺', note: '請確認國內線手提與托運行李重量限制' },
+            { id: 'eg-fl-3', badge: '埃及國內線 · DAY 09', airline: '待填 (點擊編輯)', depTime: '待填', depAirport: 'LXR 路克索', arrTime: '待填', arrAirport: 'CAI 開羅', note: '預留機場安檢與接駁車緩衝時間' },
+            { id: 'eg-fl-4', badge: '國際回程 · DAY 11', airline: '待填 (點擊編輯)', depTime: '待填', depAirport: 'CAI 開羅', arrTime: '待填', arrAirport: 'TPE 台灣', note: '建議提前 3 小時抵達開羅國際機場辦理登機' }
+        ];
+
+        const defaultHotelsData = [
+            { id: 'eg-ht-1', nights: 'Night 01 – 03 (3晚) · 開羅', name: '開羅住宿｜3 晚', mapQuery: 'Cairo Egypt', desc: '飯店名稱 / 地址 / 訂房編號待填（點擊右上角編輯）' },
+            { id: 'eg-ht-2', nights: 'Night 04 (1晚) · 阿斯旺', name: '阿斯旺住宿｜1 晚', mapQuery: 'Aswan Egypt', desc: '飯店名稱 / 地址 / 訂房編號待填（點擊右上角編輯）' },
+            { id: 'eg-ht-3', nights: 'Night 05 – 07 (3晚) · 尼羅河遊輪', name: '尼羅河遊輪｜3 晚', mapQuery: 'Nile Cruise Aswan Luxor', desc: '船名 / 艙房號碼 / 登船碼頭待填（點擊右上角編輯）' },
+            { id: 'eg-ht-4', nights: 'Night 08 (1晚) · 路克索', name: '路克索住宿｜1 晚', mapQuery: 'Luxor Egypt', desc: '飯店名稱 / 地址 / 訂房編號待填（點擊右上角編輯）' },
+            { id: 'eg-ht-5', nights: 'Night 09 (1晚) · 開羅', name: '開羅住宿｜1 晚', mapQuery: 'Cairo Airport Hotel', desc: '飯店名稱 / 地址 / 訂房編號待填（點擊右上角編輯）' }
+        ];
+
+        const defaultFoodData = [
+            { id: 'eg-f1', cat: 'main', name: '庫莎麗 Koshari', area: '開羅 / 全埃及', price: '約 EGP 50–90', desc: '埃及國民美食！米飯、扁豆、通心粉與鷹嘴豆淋上酸甜番茄辣醬與酥脆炸洋蔥。' },
+            { id: 'eg-f2', cat: 'main', name: '富爾豆 Foul Medames', area: '全埃及', price: '約 EGP 30–60', desc: '埃及經典燉蠶豆早餐，加入橄欖油、檸檬汁與孜然香料，搭配埃及口袋餅享用。' },
+            { id: 'eg-f3', cat: 'snack', name: '塔米亞 Ta\'ameya (埃及炸豆餅)', area: '開羅 / 街頭', price: '約 EGP 20–40', desc: '使用蠶豆與大量香草製成的翠綠炸豆餅，外酥內嫩香氣十足。' },
+            { id: 'eg-f4', cat: 'meat', name: '烤鴿子 Hamam Mahshi', area: '開羅 / 尼羅河畔', price: '約 EGP 250–400', desc: '埃及傳統宴客名菜，在鴿子腹中填滿香料小麥飯或米飯後炭火烤至金黃酥香。' },
+            { id: 'eg-f5', cat: 'snack', name: '沙威瑪 Shawarma', area: '全埃及', price: '約 EGP 60–100', desc: '香料醃漬牛羊肉或雞肉現切捲入薄餅，淋上芝麻醬與酸黃瓜超涮嘴。' },
+            { id: 'eg-f6', cat: 'drink', name: '現榨甘蔗汁 عصير قصب', area: '開羅 / 路克索', price: '約 EGP 15–30', desc: '街頭隨處可見的清涼現榨甘蔗汁，建議選擇衛生條件佳的店家並留意冰塊飲水衛生。' },
+            { id: 'eg-f7', cat: 'meat', name: '炭烤羊肉串 Kofta & Kebab', area: '全埃及', price: '約 EGP 200–350', desc: '以中東香料調味的炭烤牛肉/羊肉串與肉捲，肉汁豐富不腥膻。' },
+            { id: 'eg-f8', cat: 'drink', name: '洛神花茶 Karkadeh & 庫納法甜點', area: '阿斯旺 / 開羅', price: '約 EGP 40–80', desc: '阿斯旺特產酸甜洛神花茶（冰飲超消暑），搭配酥脆蜂蜜堅果庫納法甜點。' }
+        ];
+
+        const defaultArabicPhrases = [
+            { cat: '日常問候', zh: '你好 / 歡迎', target: 'مرحباً (Hello)', pron: 'Marhaban (馬哈班)' },
+            { cat: '日常問候', zh: '謝謝', target: 'شكراً (Thank you)', pron: 'Shukran (舒克蘭)' },
+            { cat: '購物殺價', zh: '這個多少錢？', target: 'بكام؟ (How much?)', pron: 'Bekam? (貝卡姆？)' },
+            { cat: '日常禮貌', zh: '不用了，謝謝（婉拒推銷）', target: 'لا شكراً (No, thank you)', pron: 'La Shukran (拉 舒克蘭)' },
+            { cat: '緊急救援', zh: '請幫助我', target: 'ساعدني من فضلك (Please help me)', pron: 'Sa\'edni min fadlak' },
+            { cat: '交通問路', zh: '請帶我去這裡（給司機看）', target: 'خذني إلى هنا (Take me here)', pron: 'Khudni ila huna' },
+            { cat: '餐廳點餐', zh: '請給我收據，謝謝', target: 'الفاتورة من فضلك، شكراً', pron: 'Al-fatura min fadlak, Shukran' },
+            { cat: '飲食提醒', zh: '請不要加辣 / 請給我瓶裝水', target: 'بدون شطة / زجاجة مياه معدنية', pron: 'Bedoon shatta / Bottled water' }
+        ];
+
+        const defaultChecklist = [
+            { id: 'eg-c1', cat: '重要文件', text: '護照正本（確認效期 6 個月以上）', done: false },
+            { id: 'eg-c2', cat: '重要文件', text: '埃及簽證 / e-Visa 電子簽證影本', done: false },
+            { id: 'eg-c3', cat: '重要文件', text: '機票、住宿與尼羅河遊輪訂單', done: false },
+            { id: 'eg-c4', cat: '重要文件', text: '旅遊平安險與海外突發疾病醫療保險', done: false },
+            { id: 'eg-c5', cat: '重要文件', text: '護照及重要文件電子備份（存手機）', done: false },
+            { id: 'eg-c6', cat: '行李與用品', text: '防曬乳、遮陽帽、太陽眼鏡', done: false },
+            { id: 'eg-c7', cat: '行李與用品', text: '好走的步行鞋、早晚溫差薄外套', done: false },
+            { id: 'eg-c8', cat: '行李與用品', text: '個人常備藥品（腸胃藥、電解質粉、濕紙巾）', done: false },
+            { id: 'eg-c9', cat: '行李與用品', text: '歐規雙圓孔轉接頭 (220V)、行動電源', done: false },
+            { id: 'eg-c10', cat: '行李與用品', text: '埃及網卡 / eSIM、離線地圖下載', done: false },
+            { id: 'eg-c11', cat: '出發前確認', text: '確認簽證與最新入境規定', done: false },
+            { id: 'eg-c12', cat: '出發前確認', text: '確認博物館及神殿開放時間與門票', done: false },
+            { id: 'eg-c13', cat: '出發前確認', text: '確認遊輪航程、國內線航班與機場接送', done: false },
+            { id: 'eg-c14', cat: '出發前確認', text: '準備美金新鈔（換埃鎊用）與小額小費零錢', done: false },
+            { id: 'eg-c15', cat: '出發前確認', text: '將重要飯店與導遊地址電話存入手機', done: false }
+        ];
+
+        const defaultEmergencyData = {
+            title: '台灣外交部旅外國人急難救助 & 埃及當地聯繫窗口',
+            phone1: '+886-800-085-095',
+            phone2: '出發前請填入埃及當地導遊 / 保險公司聯絡電話',
+            note: '緊急電話與駐外聯絡方式可能變動，請以外交部及當地官方最新公告為準（埃及觀光警察專線：126）。'
+        };
+
+        // ==================== 狀態管理 (獨立 localStorage Key: egypt2027_cream_) ====================
+        let overviewData = JSON.parse(localStorage.getItem('egypt2027_cream_overview')) || defaultOverviewData;
+        let itineraryData = JSON.parse(localStorage.getItem('egypt2027_cream_itinerary')) || defaultItineraryData;
+        let flightsData = JSON.parse(localStorage.getItem('egypt2027_cream_flights')) || defaultFlightsData;
+        let hotelsData = JSON.parse(localStorage.getItem('egypt2027_cream_hotels')) || defaultHotelsData;
+        let foodData = JSON.parse(localStorage.getItem('egypt2027_cream_foods')) || defaultFoodData;
+        let triedFoods = JSON.parse(localStorage.getItem('egypt2027_cream_triedFoods')) || [];
+        let arabicPhrases = JSON.parse(localStorage.getItem('egypt2027_cream_phrases')) || defaultArabicPhrases;
+        let checklist = JSON.parse(localStorage.getItem('egypt2027_cream_checklist')) || defaultChecklist;
+        let emergencyData = JSON.parse(localStorage.getItem('egypt2027_cream_emergency')) || defaultEmergencyData;
+        let galleryPhotos = JSON.parse(localStorage.getItem('egypt2027_cream_gallery')) || [];
+        let tripMembers = JSON.parse(localStorage.getItem('egypt2027_cream_members')) || ['我', '旅伴A'];
+        let expenses = JSON.parse(localStorage.getItem('egypt2027_cream_expenses')) || [];
+        let rates = JSON.parse(localStorage.getItem('egypt2027_cream_rates')) || { EGP: 0.65, USD: 32.5, TWD: 1 };
+
+        let currentDay = 1;
+        let currentFoodCat = 'all';
+        let currentModalPhraseText = '';
+        let tempUploadedPhotoBase64 = '';
+
+        // ==================== 通用工具函式 ====================
+        function showToast(msg, isWarn = false) {
+            const toast = document.getElementById('toast');
+            const icon = document.getElementById('toast-icon');
+            const msgEl = document.getElementById('toast-msg');
+            icon.textContent = isWarn ? '⚠️' : '✿';
+            msgEl.textContent = msg;
+            toast.classList.remove('hidden');
+            clearTimeout(window._toastTimer);
+            window._toastTimer = setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 2600);
+        }
+
+        function copyText(text) {
+            const host = document.querySelector('#phrase-big-modal:not(.hidden)') || document.body;
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            textarea.setAttribute('readonly', '');
+            textarea.style.position = 'fixed';
+            textarea.style.left = '-9999px';
+            textarea.style.opacity = '0';
+            host.appendChild(textarea);
+            textarea.select();
+            textarea.setSelectionRange(0, 99999);
+            try {
+                document.execCommand('copy');
+                showToast(`已複製：${text.length > 20 ? text.slice(0, 20) + '...' : text}`);
+            } catch (e) {
+                showToast('複製失敗，請長按文字手動複製', true);
+            }
+            host.removeChild(textarea);
+        }
+
+        function convertFromEGP() {
+            const egp = parseFloat(document.getElementById('quick-egp').value) || 0;
+            const twd = Math.round(egp * (rates.EGP || 0.65));
+            document.getElementById('quick-twd').textContent = twd.toLocaleString();
+        }
+
+        function updateExchangeRates() {
+            const egpRate = parseFloat(document.getElementById('rate-egp-twd').value) || 0.65;
+            const usdRate = parseFloat(document.getElementById('rate-usd-twd').value) || 32.5;
+            rates = { EGP: egpRate, USD: usdRate, TWD: 1 };
+            localStorage.setItem('egypt2027_cream_rates', JSON.stringify(rates));
+            convertFromEGP();
+            renderExpenses();
+            showToast('已更新換算匯率 ✿');
+        }
+
+        function switchMainTab(tabName) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            const targetSection = document.getElementById(`tab-${tabName}`);
+            const targetBtn = document.getElementById(`nav-${tabName}`);
+            if (targetSection) targetSection.classList.remove('hidden');
+            if (targetBtn) targetBtn.classList.add('active');
+        }
+
+        // 自訂確認對話框
+        let confirmCallback = null;
+        function openConfirmModal(title, desc, onConfirm) {
+            document.getElementById('confirm-title').textContent = title;
+            document.getElementById('confirm-desc').textContent = desc;
+            confirmCallback = onConfirm;
+            document.getElementById('confirm-modal').classList.remove('hidden');
+        }
+        function closeConfirmModal() {
+            document.getElementById('confirm-modal').classList.add('hidden');
+            confirmCallback = null;
+        }
+        document.getElementById('confirm-ok-btn').addEventListener('click', () => {
+            if (typeof confirmCallback === 'function') confirmCallback();
+            closeConfirmModal();
+        });
+
+        // ==================== 旅程總覽渲染與編輯 ====================
+        function renderOverview() {
+            document.getElementById('hero-title').textContent = overviewData.title;
+            document.getElementById('hero-desc').textContent = overviewData.desc;
+            document.getElementById('header-subtitle').textContent = `THE LAND OF PHARAOHS · ${overviewData.days}`;
+            document.getElementById('overview-pills').innerHTML = `
+                <span class="px-3 py-1.5 rounded-2xl bg-[#FFFFFF] border border-[#EFE5DA] text-[#765C4D]">📅 ${overviewData.date}</span>
+                <span class="px-3 py-1.5 rounded-2xl bg-[#DCE6D8]/80 text-[#49382F]">⏳ ${overviewData.days}</span>
+                <span class="px-3 py-1.5 rounded-2xl bg-[#F6DCE1]/80 text-[#49382F]">🗺️ ${overviewData.route}</span>
+                <span class="px-3 py-1.5 rounded-2xl bg-[#F3E9DC] text-[#765C4D]">💱 ${overviewData.note}</span>
+            `;
+        }
+
+        function openEditOverviewModal() {
+            document.getElementById('ov-title').value = overviewData.title;
+            document.getElementById('ov-desc').value = overviewData.desc;
+            document.getElementById('ov-date').value = overviewData.date;
+            document.getElementById('ov-days').value = overviewData.days;
+            document.getElementById('ov-route').value = overviewData.route;
+            document.getElementById('ov-note').value = overviewData.note;
+            document.getElementById('overview-modal').classList.remove('hidden');
+        }
+        function closeOverviewModal() { document.getElementById('overview-modal').classList.add('hidden'); }
+        function saveOverviewForm(e) {
+            e.preventDefault();
+            overviewData = {
+                title: document.getElementById('ov-title').value.trim(),
+                desc: document.getElementById('ov-desc').value.trim(),
+                date: document.getElementById('ov-date').value.trim(),
+                days: document.getElementById('ov-days').value.trim(),
+                route: document.getElementById('ov-route').value.trim(),
+                note: document.getElementById('ov-note').value.trim()
+            };
+            localStorage.setItem('egypt2027_cream_overview', JSON.stringify(overviewData));
+            renderOverview();
+            closeOverviewModal();
+            showToast('已更新旅程總覽資訊 ✿');
+        }
+
+        // ==================== 1. 每日行程渲染與自由編輯 ====================
+        function saveItineraryToStorage() {
+            localStorage.setItem('egypt2027_cream_itinerary', JSON.stringify(itineraryData));
+        }
+
+        function renderDaySelector() {
+            const navBtn = document.getElementById('nav-itinerary');
+            if (navBtn) {
+                const textNode = Array.from(navBtn.childNodes).find(n => n.nodeType === 3 && n.textContent.trim());
+                if (textNode) textNode.textContent = ` 每日行程 (${itineraryData.length}天)`;
+            }
+            const container = document.getElementById('day-selector');
+            container.innerHTML = itineraryData.map(d => `
+                <div class="day-pill shrink-0 px-3.5 py-2 rounded-2xl flex items-center gap-2 cursor-pointer ${d.day === currentDay ? 'active' : ''}" onclick="selectDay(${d.day})">
+                    <div class="text-left">
+                        <div class="text-[11px] font-bold opacity-75">Day ${String(d.day).padStart(2, '0')} · ${d.date.replace(/^DAY\s*\d+\s*·\s*/i, '')}</div>
+                        <div class="text-xs sm:text-sm font-black">${d.shortTitle}</div>
+                    </div>
+                    <button type="button" onclick="event.stopPropagation(); selectDay(${d.day}); openEditDayMetaModal();" class="p-1.5 rounded-xl hover:bg-[#FFFFFF]/80 text-[#765C4D] transition" title="編輯 Day ${d.day} 日期與標題">
+                        <i class="fa-solid fa-pen text-[11px]"></i>
+                    </button>
+                </div>
+            `).join('') + `
+                <button type="button" onclick="addNewTripDay()" class="shrink-0 px-3.5 py-2.5 rounded-2xl btn-cream-secondary text-xs font-bold flex items-center gap-1 border border-dashed border-[#B99A83]" title="新增一天行程">
+                    <i class="fa-solid fa-plus"></i> 加一天
+                </button>
+            `;
+        }
+
+        function selectDay(dayNum) {
+            currentDay = dayNum;
+            renderDaySelector();
+            renderDayContent(dayNum);
+        }
+
+        function renderDayContent(dayNum) {
+            const dayObj = itineraryData.find(d => d.day === dayNum) || itineraryData[0];
+            if (!dayObj) return;
+            currentDay = dayObj.day;
+
+            const headerCard = document.getElementById('day-header-card');
+            headerCard.innerHTML = `
+                <div class="flex flex-wrap items-start justify-between gap-3">
+                    <div class="flex-1 min-w-[220px]">
+                        <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#F6DCE1] text-[#49382F] text-xs font-black mb-2">
+                            <span>Day ${String(dayObj.day).padStart(2, '0')}</span>
+                            <span>·</span>
+                            <span>${dayObj.date}</span>
+                        </div>
+                        <h3 class="text-lg sm:text-xl font-black text-[#49382F] mb-1">${dayObj.title}</h3>
+                        <p class="text-xs sm:text-sm text-[#9B8779] leading-relaxed">${dayObj.summary || ''}</p>
+                    </div>
+                    <div class="flex items-center gap-2 shrink-0 no-print">
+                        <button onclick="openEditDayMetaModal()" class="px-3.5 py-2 rounded-2xl btn-cream-secondary text-xs font-bold flex items-center gap-1.5">
+                            <i class="fa-solid fa-pen"></i> 編輯日期與主題
+                        </button>
+                        ${itineraryData.length > 1 ? `
+                            <button onclick="deleteCurrentDay()" class="p-2 rounded-2xl btn-cream-secondary text-xs font-bold text-[#9B8779] hover:text-[#49382F]" title="刪除這一天">
+                                <i class="fa-solid fa-trash-can"></i>
+                            </button>
+                        ` : ''}
+                    </div>
+                </div>
+            `;
+
+            const timeline = document.getElementById('itinerary-timeline');
+            if (!dayObj.items || dayObj.items.length === 0) {
+                timeline.innerHTML = `
+                    <div class="cream-card p-8 text-center">
+                        <p class="text-sm font-bold text-[#9B8779] mb-3">這一天還沒有安排具體行程喔 ♡</p>
+                        <button onclick="openAddItemModal()" class="px-4 py-2 rounded-2xl btn-cream-primary text-xs font-bold">
+                            <i class="fa-solid fa-plus mr-1"></i> 立即新增第一個景點
+                        </button>
+                    </div>
+                `;
+                return;
+            }
+
+            const tagStyles = {
+                '古文明': 'bg-[#F6DCE1] text-[#49382F]',
+                '神殿巡禮': 'bg-[#EFBCC5]/60 text-[#49382F]',
+                '遊輪日': 'bg-[#DCE6D8] text-[#49382F]',
+                '移動日': 'bg-[#F3E9DC] text-[#765C4D]',
+                '美食': 'bg-[#EFBCC5]/60 text-[#49382F]',
+                '購物市集': 'bg-[#F6DCE1]/80 text-[#765C4D]',
+                '住宿': 'bg-[#F3E9DC] text-[#49382F]'
+            };
+
+            timeline.innerHTML = dayObj.items.map((item, idx) => `
+                <div class="cream-card p-5 relative">
+                    <div class="flex flex-wrap items-start justify-between gap-2 mb-2.5">
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span class="px-3 py-1 rounded-xl bg-[#49382F] text-[#FFF9F2] text-xs font-black tracking-wide">${item.time}</span>
+                            <span class="px-2.5 py-1 rounded-xl text-xs font-bold ${tagStyles[item.tag] || 'bg-[#F3E9DC] text-[#765C4D]'}">${item.tag}</span>
+                            ${item.cost ? `<span class="text-xs font-bold text-[#765C4D] bg-[#FFF9F2] border border-[#EFE5DA] px-2.5 py-0.5 rounded-xl">${item.cost}</span>` : ''}
+                        </div>
+                        <div class="flex items-center gap-1 no-print">
+                            <button onclick="moveItem(${idx}, -1)" ${idx === 0 ? 'disabled' : ''} class="p-1.5 rounded-xl hover:bg-[#F3E9DC] text-[#765C4D] disabled:opacity-30" title="上移">
+                                <i class="fa-solid fa-arrow-up text-xs"></i>
+                            </button>
+                            <button onclick="moveItem(${idx}, 1)" ${idx === dayObj.items.length - 1 ? 'disabled' : ''} class="p-1.5 rounded-xl hover:bg-[#F3E9DC] text-[#765C4D] disabled:opacity-30" title="下移">
+                                <i class="fa-solid fa-arrow-down text-xs"></i>
+                            </button>
+                            <button onclick="openEditItemModal('${item.id}')" class="p-1.5 rounded-xl hover:bg-[#F3E9DC] text-[#765C4D]" title="編輯">
+                                <i class="fa-solid fa-pen text-xs"></i>
+                            </button>
+                            <button onclick="confirmDeleteItem('${item.id}')" class="p-1.5 rounded-xl hover:bg-[#F6DCE1] text-[#765C4D]" title="刪除">
+                                <i class="fa-solid fa-trash-can text-xs"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <h4 class="text-base sm:text-lg font-black text-[#49382F] mb-1.5">${item.title}</h4>
+                    ${item.desc ? `<p class="text-xs sm:text-sm text-[#765C4D] leading-relaxed mb-3">${item.desc}</p>` : ''}
+
+                    ${item.photo ? `
+                        <div class="mb-3">
+                            <img src="${item.photo}" alt="${item.title}" onclick="openPhotoLightbox('${item.photo.replace(/'/g, "\\'")}', '${item.title.replace(/'/g, "\\'")}')" class="w-full h-44 sm:h-52 object-cover rounded-2xl border border-[#EFE5DA] cursor-zoom-in hover:opacity-95 transition">
+                        </div>
+                    ` : ''}
+
+                    ${item.tip ? `
+                        <div class="p-3 rounded-2xl bg-[#FFF9F2] border border-[#EFE5DA] text-xs text-[#765C4D] mb-3 flex items-start gap-2">
+                            <span class="shrink-0">💡</span>
+                            <span>${item.tip}</span>
+                        </div>
+                    ` : ''}
+
+                    ${item.mapQuery ? `
+                        <div class="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-[#EFE5DA] no-print">
+                            <button onclick="copyText('${item.mapQuery.replace(/'/g, "\\'")}')" class="text-xs font-bold text-[#765C4D] hover:underline flex items-center gap-1.5">
+                                <i class="fa-regular fa-copy"></i> 複製地標：<span>${item.mapQuery}</span>
+                            </button>
+                            <a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(item.mapQuery)}" target="_blank" class="px-3.5 py-1.5 rounded-xl btn-cream-sage text-xs font-bold flex items-center gap-1.5">
+                                <i class="fa-solid fa-location-arrow"></i> Google Maps 導航
+                            </a>
+                        </div>
+                    ` : ''}
+                </div>
+            `).join('');
+        }
+
+        function moveItem(index, direction) {
+            const dayObj = itineraryData.find(d => d.day === currentDay);
+            if (!dayObj) return;
+            const newIndex = index + direction;
+            if (newIndex < 0 || newIndex >= dayObj.items.length) return;
+            const temp = dayObj.items[index];
+            dayObj.items[index] = dayObj.items[newIndex];
+            dayObj.items[newIndex] = temp;
+            saveItineraryToStorage();
+            renderDayContent(currentDay);
+        }
+
+        function openAddItemModal() {
+            document.getElementById('item-modal-title').textContent = '✿ 新增行程項目';
+            document.getElementById('edit-item-id').value = '';
+            document.getElementById('edit-item-time').value = '';
+            document.getElementById('edit-item-tag').value = '古文明';
+            document.getElementById('edit-item-title').value = '';
+            document.getElementById('edit-item-map').value = '';
+            document.getElementById('edit-item-cost').value = '';
+            document.getElementById('edit-item-desc').value = '';
+            document.getElementById('edit-item-tip').value = '';
+            clearItemPhoto();
+            document.getElementById('item-modal').classList.remove('hidden');
+        }
+
+        function openEditItemModal(itemId) {
+            const dayObj = itineraryData.find(d => d.day === currentDay);
+            const item = dayObj?.items.find(i => i.id === itemId);
+            if (!item) return;
+            document.getElementById('item-modal-title').textContent = '✎ 編輯行程項目';
+            document.getElementById('edit-item-id').value = item.id;
+            document.getElementById('edit-item-time').value = item.time;
+            document.getElementById('edit-item-tag').value = item.tag;
+            document.getElementById('edit-item-title').value = item.title;
+            document.getElementById('edit-item-map').value = item.mapQuery || '';
+            document.getElementById('edit-item-cost').value = item.cost || '';
+            document.getElementById('edit-item-desc').value = item.desc || '';
+            document.getElementById('edit-item-tip').value = item.tip || '';
+            if (item.photo) {
+                tempUploadedPhotoBase64 = item.photo.startsWith('data:') ? item.photo : '';
+                document.getElementById('edit-item-photo-url').value = item.photo.startsWith('data:') ? '' : item.photo;
+                document.getElementById('item-photo-preview-img').src = item.photo;
+                document.getElementById('item-photo-preview-box').classList.remove('hidden');
+            } else {
+                clearItemPhoto();
+            }
+            document.getElementById('item-modal').classList.remove('hidden');
+        }
+
+        function closeItemModal() { document.getElementById('item-modal').classList.add('hidden'); }
+
+        function compressImageFile(file, callback) {
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const img = new Image();
+                img.onload = function() {
+                    const canvas = document.createElement('canvas');
+                    const maxDim = 900;
+                    let w = img.width;
+                    let h = img.height;
+                    if (w > maxDim || h > maxDim) {
+                        if (w > h) { h = Math.round((h * maxDim) / w); w = maxDim; }
+                        else { w = Math.round((w * maxDim) / h); h = maxDim; }
+                    }
+                    canvas.width = w;
+                    canvas.height = h;
+                    canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+                    callback(canvas.toDataURL('image/jpeg', 0.78));
+                };
+                img.src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function handleItemPhotoUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            compressImageFile(file, (base64) => {
+                tempUploadedPhotoBase64 = base64;
+                document.getElementById('edit-item-photo-url').value = '';
+                document.getElementById('item-photo-preview-img').src = base64;
+                document.getElementById('item-photo-preview-box').classList.remove('hidden');
+                showToast('照片已載入並最佳化壓縮 📸');
+            });
+            event.target.value = '';
+        }
+
+        function previewItemPhotoUrl(url) {
+            const trimmed = url.trim();
+            if (trimmed) {
+                tempUploadedPhotoBase64 = '';
+                document.getElementById('item-photo-preview-img').src = trimmed;
+                document.getElementById('item-photo-preview-box').classList.remove('hidden');
+            } else if (!tempUploadedPhotoBase64) {
+                document.getElementById('item-photo-preview-box').classList.add('hidden');
+            }
+        }
+
+        function clearItemPhoto() {
+            tempUploadedPhotoBase64 = '';
+            document.getElementById('edit-item-photo-url').value = '';
+            document.getElementById('item-photo-preview-img').src = '';
+            document.getElementById('item-photo-preview-box').classList.add('hidden');
+        }
+
+        function openPhotoLightbox(src, caption) {
+            document.getElementById('lightbox-img').src = src;
+            document.getElementById('lightbox-caption').textContent = caption;
+            document.getElementById('photo-lightbox').classList.remove('hidden');
+        }
+
+        function saveItemForm(e) {
+            e.preventDefault();
+            const dayObj = itineraryData.find(d => d.day === currentDay);
+            if (!dayObj) return;
+            const id = document.getElementById('edit-item-id').value;
+            const photoUrl = document.getElementById('edit-item-photo-url').value.trim();
+            const finalPhoto = tempUploadedPhotoBase64 || photoUrl || '';
+
+            const newItem = {
+                id: id || `eg-d${currentDay}-${Date.now()}`,
+                time: document.getElementById('edit-item-time').value.trim(),
+                tag: document.getElementById('edit-item-tag').value,
+                title: document.getElementById('edit-item-title').value.trim(),
+                mapQuery: document.getElementById('edit-item-map').value.trim(),
+                cost: document.getElementById('edit-item-cost').value.trim(),
+                desc: document.getElementById('edit-item-desc').value.trim(),
+                tip: document.getElementById('edit-item-tip').value.trim(),
+                photo: finalPhoto
+            };
+
+            if (id) {
+                const idx = dayObj.items.findIndex(i => i.id === id);
+                if (idx !== -1) dayObj.items[idx] = newItem;
+            } else {
+                dayObj.items.push(newItem);
+            }
+            saveItineraryToStorage();
+            renderDayContent(currentDay);
+            closeItemModal();
+            showToast('已儲存行程項目 ✿');
+        }
+
+        function confirmDeleteItem(itemId) {
+            openConfirmModal('確定要刪除這個行程項目嗎？', '刪除後無法復原喔！', () => {
+                const dayObj = itineraryData.find(d => d.day === currentDay);
+                if (!dayObj) return;
+                dayObj.items = dayObj.items.filter(i => i.id !== itemId);
+                saveItineraryToStorage();
+                renderDayContent(currentDay);
+                showToast('已刪除該行程');
+            });
+        }
+
+        function addNewTripDay() {
+            const nextDayNum = itineraryData.length + 1;
+            const dayStr = String(nextDayNum).padStart(2, '0');
+            itineraryData.push({
+                day: nextDayNum,
+                date: `DAY ${dayStr} · 自訂`,
+                shortTitle: '自由探索',
+                title: `Day ${nextDayNum}｜埃及自由探索行程`,
+                summary: '點擊右上角「編輯日期與主題」自訂這一天的主題與簡介。',
+                items: []
+            });
+            saveItineraryToStorage();
+            selectDay(nextDayNum);
+            showToast(`已新增 Day ${nextDayNum} ✿`);
+        }
+
+        function deleteCurrentDay() {
+            if (itineraryData.length <= 1) {
+                showToast('至少需要保留一天行程喔！', true);
+                return;
+            }
+            openConfirmModal(`確定要刪除 Day ${currentDay} 嗎？`, '刪除後將自動重新編號剩餘天數。', () => {
+                itineraryData = itineraryData.filter(d => d.day !== currentDay).map((d, idx) => ({
+                    ...d,
+                    day: idx + 1
+                }));
+                saveItineraryToStorage();
+                selectDay(Math.min(currentDay, itineraryData.length));
+                showToast('已刪除該天行程');
+            });
+        }
+
+        function openEditDayMetaModal() {
+            const dayObj = itineraryData.find(d => d.day === currentDay);
+            if (!dayObj) return;
+            document.getElementById('edit-day-date').value = dayObj.date || '';
+            document.getElementById('edit-day-short-title').value = dayObj.shortTitle || '';
+            document.getElementById('edit-day-title').value = dayObj.title;
+            document.getElementById('edit-day-summary').value = dayObj.summary;
+            document.getElementById('day-meta-modal').classList.remove('hidden');
+        }
+        function closeDayMetaModal() { document.getElementById('day-meta-modal').classList.add('hidden'); }
+        function saveDayMetaForm(e) {
+            e.preventDefault();
+            const dayObj = itineraryData.find(d => d.day === currentDay);
+            if (!dayObj) return;
+            dayObj.date = document.getElementById('edit-day-date').value.trim();
+            dayObj.shortTitle = document.getElementById('edit-day-short-title').value.trim();
+            dayObj.title = document.getElementById('edit-day-title').value.trim();
+            dayObj.summary = document.getElementById('edit-day-summary').value.trim();
+            saveItineraryToStorage();
+            renderDaySelector();
+            renderDayContent(currentDay);
+            closeDayMetaModal();
+            showToast('已更新當日日期與主題 ✨');
+        }
+
+        function copyItineraryAsText() {
+            let lines = [`✿ ${overviewData.title} (${overviewData.days})`, '===================================='];
+            itineraryData.forEach(d => {
+                lines.push(`\n【${d.title}】(${d.date})`);
+                d.items.forEach(item => {
+                    lines.push(`• ${item.time} [${item.tag}] ${item.title}${item.cost ? ` (${item.cost})` : ''}`);
+                });
+            });
+            copyText(lines.join('\n'));
+            showToast('已複製完整 LINE 行程表！📋');
+        }
+
+        // 旅行照片牆
+        function handleGalleryUpload(event) {
+            const files = Array.from(event.target.files || []);
+            if (!files.length) return;
+            files.forEach(file => {
+                compressImageFile(file, (base64) => {
+                    galleryPhotos.unshift({ id: 'gal-' + Date.now() + Math.random(), src: base64, name: file.name });
+                    localStorage.setItem('egypt2027_cream_gallery', JSON.stringify(galleryPhotos));
+                    renderGallery();
+                    showToast('已加入埃及旅行照片牆 📸');
+                });
+            });
+            event.target.value = '';
+        }
+
+        function deleteGalleryPhoto(id) {
+            galleryPhotos = galleryPhotos.filter(p => p.id !== id);
+            localStorage.setItem('egypt2027_cream_gallery', JSON.stringify(galleryPhotos));
+            renderGallery();
+            showToast('已移除照片');
+        }
+
+        function renderGallery() {
+            const grid = document.getElementById('gallery-grid');
+            if (!grid) return;
+            if (galleryPhotos.length === 0) {
+                grid.innerHTML = `<div class="col-span-full text-center py-6 text-xs text-[#9B8779] bg-[#FFF9F2] rounded-2xl border border-dashed border-[#EFE5DA]">
+                    尚未上傳旅行照片，點擊右上角「上傳照片」收藏吉薩金字塔與尼羅河夕陽美照 ♡
+                </div>`;
+                return;
+            }
+            grid.innerHTML = galleryPhotos.map(p => `
+                <div class="relative group rounded-2xl overflow-hidden border border-[#EFE5DA] aspect-square bg-[#FFF9F2]">
+                    <img src="${p.src}" alt="${p.name || '埃及旅行照片'}" onclick="openPhotoLightbox('${p.src}', '${(p.name || '埃及旅行照片').replace(/'/g, "\\'")}')" class="w-full h-full object-cover cursor-zoom-in group-hover:scale-105 transition duration-200">
+                    <button onclick="deleteGalleryPhoto('${p.id}')" class="no-print absolute top-2 right-2 w-7 h-7 rounded-full bg-[#49382F]/80 text-white text-xs flex items-center justify-center opacity-90 hover:opacity-100" title="刪除照片">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+            `).join('');
+        }
+
+        function resetAllToDefault() {
+            openConfirmModal('確定要重置為預設埃及行程嗎？', '這將會恢復預設的 11 天埃及行程、航班、住宿、美食與阿拉伯語會話卡。', () => {
+                overviewData = JSON.parse(JSON.stringify(defaultOverviewData));
+                itineraryData = JSON.parse(JSON.stringify(defaultItineraryData));
+                flightsData = JSON.parse(JSON.stringify(defaultFlightsData));
+                hotelsData = JSON.parse(JSON.stringify(defaultHotelsData));
+                foodData = JSON.parse(JSON.stringify(defaultFoodData));
+                arabicPhrases = JSON.parse(JSON.stringify(defaultArabicPhrases));
+                emergencyData = JSON.parse(JSON.stringify(defaultEmergencyData));
+                localStorage.setItem('egypt2027_cream_overview', JSON.stringify(overviewData));
+                localStorage.setItem('egypt2027_cream_itinerary', JSON.stringify(itineraryData));
+                localStorage.setItem('egypt2027_cream_flights', JSON.stringify(flightsData));
+                localStorage.setItem('egypt2027_cream_hotels', JSON.stringify(hotelsData));
+                localStorage.setItem('egypt2027_cream_foods', JSON.stringify(foodData));
+                localStorage.setItem('egypt2027_cream_phrases', JSON.stringify(arabicPhrases));
+                localStorage.setItem('egypt2027_cream_emergency', JSON.stringify(emergencyData));
+                renderOverview();
+                selectDay(1);
+                renderFlights();
+                renderHotels();
+                renderFoodGrid();
+                renderArabicPhrases();
+                renderEmergencyCard();
+                showToast('已恢復為預設埃及行程內容 ✿');
+            });
+        }
+
+        // ==================== 2. 航班與住宿自由編輯 ====================
+        function renderFlights() {
+            const container = document.getElementById('flights-container');
+            container.innerHTML = flightsData.map(fl => `
+                <div class="bg-[#FFF9F2] border border-[#EFE5DA] rounded-2xl p-5 relative">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="px-3 py-1 rounded-full bg-[#F6DCE1] text-[#49382F] text-xs font-black">${fl.badge}</span>
+                        <div class="flex items-center gap-1">
+                            <span class="text-xs font-bold text-[#765C4D] mr-1">${fl.airline}</span>
+                            <button onclick="openEditFlightModal('${fl.id}')" class="p-1.5 rounded-xl hover:bg-[#F3E9DC] text-[#765C4D]" title="編輯"><i class="fa-solid fa-pen text-xs"></i></button>
+                            <button onclick="confirmDeleteFlight('${fl.id}')" class="p-1.5 rounded-xl hover:bg-[#F6DCE1] text-[#765C4D]" title="刪除"><i class="fa-solid fa-trash-can text-xs"></i></button>
+                        </div>
+                    </div>
+                    <div class="flex items-center justify-between gap-2 my-3 bg-[#FFFFFF] border border-[#EFE5DA] rounded-2xl p-3.5">
+                        <div>
+                            <div class="text-xl sm:text-2xl font-black text-[#49382F]">${fl.depTime}</div>
+                            <div class="text-xs font-bold text-[#9B8779]">${fl.depAirport}</div>
+                        </div>
+                        <div class="flex-1 flex flex-col items-center px-2">
+                            <span class="text-[10px] font-bold text-[#9B8779] mb-1">航段</span>
+                            <div class="w-full flex items-center gap-1 text-[#765C4D]">
+                                <div class="h-[1.5px] flex-1 bg-[#EFE5DA]"></div>
+                                <i class="fa-solid fa-plane text-xs"></i>
+                                <div class="h-[1.5px] flex-1 bg-[#EFE5DA]"></div>
+                            </div>
+                        </div>
+                        <div class="text-right">
+                            <div class="text-xl sm:text-2xl font-black text-[#49382F]">${fl.arrTime}</div>
+                            <div class="text-xs font-bold text-[#9B8779]">${fl.arrAirport}</div>
+                        </div>
+                    </div>
+                    <p class="text-xs text-[#765C4D] font-medium"><i class="fa-solid fa-circle-info mr-1"></i>${fl.note}</p>
+                </div>
+            `).join('');
+        }
+
+        function openAddFlightModal() {
+            document.getElementById('flight-modal-title').textContent = '✈️ 新增航班資訊';
+            document.getElementById('edit-flight-id').value = '';
+            document.getElementById('edit-flight-badge').value = '';
+            document.getElementById('edit-flight-airline').value = '';
+            document.getElementById('edit-flight-dep-time').value = '';
+            document.getElementById('edit-flight-dep-airport').value = '';
+            document.getElementById('edit-flight-arr-time').value = '';
+            document.getElementById('edit-flight-arr-airport').value = '';
+            document.getElementById('edit-flight-note').value = '';
+            document.getElementById('flight-modal').classList.remove('hidden');
+        }
+        function openEditFlightModal(id) {
+            const fl = flightsData.find(f => f.id === id);
+            if (!fl) return;
+            document.getElementById('flight-modal-title').textContent = '✎ 編輯航班資訊';
+            document.getElementById('edit-flight-id').value = fl.id;
+            document.getElementById('edit-flight-badge').value = fl.badge;
+            document.getElementById('edit-flight-airline').value = fl.airline;
+            document.getElementById('edit-flight-dep-time').value = fl.depTime;
+            document.getElementById('edit-flight-dep-airport').value = fl.depAirport;
+            document.getElementById('edit-flight-arr-time').value = fl.arrTime;
+            document.getElementById('edit-flight-arr-airport').value = fl.arrAirport;
+            document.getElementById('edit-flight-note').value = fl.note;
+            document.getElementById('flight-modal').classList.remove('hidden');
+        }
+        function closeFlightModal() { document.getElementById('flight-modal').classList.add('hidden'); }
+        function saveFlightForm(e) {
+            e.preventDefault();
+            const id = document.getElementById('edit-flight-id').value;
+            const obj = {
+                id: id || `eg-fl-${Date.now()}`,
+                badge: document.getElementById('edit-flight-badge').value.trim(),
+                airline: document.getElementById('edit-flight-airline').value.trim(),
+                depTime: document.getElementById('edit-flight-dep-time').value.trim(),
+                depAirport: document.getElementById('edit-flight-dep-airport').value.trim(),
+                arrTime: document.getElementById('edit-flight-arr-time').value.trim(),
+                arrAirport: document.getElementById('edit-flight-arr-airport').value.trim(),
+                note: document.getElementById('edit-flight-note').value.trim()
+            };
+            if (id) {
+                const idx = flightsData.findIndex(f => f.id === id);
+                if (idx !== -1) flightsData[idx] = obj;
+            } else {
+                flightsData.push(obj);
+            }
+            localStorage.setItem('egypt2027_cream_flights', JSON.stringify(flightsData));
+            renderFlights();
+            closeFlightModal();
+            showToast('已儲存航班資訊 ✈️');
+        }
+        function confirmDeleteFlight(id) {
+            openConfirmModal('確定刪除此航班卡片嗎？', '', () => {
+                flightsData = flightsData.filter(f => f.id !== id);
+                localStorage.setItem('egypt2027_cream_flights', JSON.stringify(flightsData));
+                renderFlights();
+                showToast('已刪除航班');
+            });
+        }
+
+        function renderHotels() {
+            const container = document.getElementById('hotels-container');
+            container.innerHTML = hotelsData.map(ht => `
+                <div class="bg-[#FFF9F2] border border-[#EFE5DA] rounded-2xl p-5 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-2">
+                            <span class="px-3 py-1 rounded-full bg-[#F3E9DC] text-[#765C4D] text-xs font-black">${ht.nights}</span>
+                            <div class="flex items-center gap-1">
+                                <button onclick="openEditHotelModal('${ht.id}')" class="p-1.5 rounded-xl hover:bg-[#F3E9DC] text-[#765C4D]" title="編輯"><i class="fa-solid fa-pen text-xs"></i></button>
+                                <button onclick="confirmDeleteHotel('${ht.id}')" class="p-1.5 rounded-xl hover:bg-[#F6DCE1] text-[#765C4D]" title="刪除"><i class="fa-solid fa-trash-can text-xs"></i></button>
+                            </div>
+                        </div>
+                        <h3 class="text-base font-black text-[#49382F] mb-1">${ht.name}</h3>
+                        <p class="text-xs text-[#9B8779] leading-relaxed mb-3">${ht.desc}</p>
+                    </div>
+                    ${ht.mapQuery ? `
+                        <div class="flex items-center justify-between pt-3 border-t border-[#EFE5DA]">
+                            <button onclick="copyText('${ht.mapQuery.replace(/'/g, "\\'")}')" class="text-xs font-bold text-[#765C4D] hover:underline flex items-center gap-1">
+                                <i class="fa-regular fa-copy"></i> 複製地標 (${ht.mapQuery})
+                            </button>
+                            <a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(ht.mapQuery)}" target="_blank" class="px-3 py-1.5 rounded-xl btn-cream-sage text-xs font-bold flex items-center gap-1">
+                                <i class="fa-solid fa-location-arrow"></i> Google Maps
+                            </a>
+                        </div>
+                    ` : ''}
+                </div>
+            `).join('');
+        }
+
+        function openAddHotelModal() {
+            document.getElementById('hotel-modal-title').textContent = '🏨 新增住宿 / 遊輪資訊';
+            document.getElementById('edit-hotel-id').value = '';
+            document.getElementById('edit-hotel-nights').value = '';
+            document.getElementById('edit-hotel-name').value = '';
+            document.getElementById('edit-hotel-map').value = '';
+            document.getElementById('edit-hotel-desc').value = '';
+            document.getElementById('hotel-modal').classList.remove('hidden');
+        }
+        function openEditHotelModal(id) {
+            const ht = hotelsData.find(h => h.id === id);
+            if (!ht) return;
+            document.getElementById('hotel-modal-title').textContent = '✎ 編輯住宿 / 遊輪資訊';
+            document.getElementById('edit-hotel-id').value = ht.id;
+            document.getElementById('edit-hotel-nights').value = ht.nights;
+            document.getElementById('edit-hotel-name').value = ht.name;
+            document.getElementById('edit-hotel-map').value = ht.mapQuery || '';
+            document.getElementById('edit-hotel-desc').value = ht.desc;
+            document.getElementById('hotel-modal').classList.remove('hidden');
+        }
+        function closeHotelModal() { document.getElementById('hotel-modal').classList.add('hidden'); }
+        function saveHotelForm(e) {
+            e.preventDefault();
+            const id = document.getElementById('edit-hotel-id').value;
+            const obj = {
+                id: id || `eg-ht-${Date.now()}`,
+                nights: document.getElementById('edit-hotel-nights').value.trim(),
+                name: document.getElementById('edit-hotel-name').value.trim(),
+                mapQuery: document.getElementById('edit-hotel-map').value.trim(),
+                desc: document.getElementById('edit-hotel-desc').value.trim()
+            };
+            if (id) {
+                const idx = hotelsData.findIndex(h => h.id === id);
+                if (idx !== -1) hotelsData[idx] = obj;
+            } else {
+                hotelsData.push(obj);
+            }
+            localStorage.setItem('egypt2027_cream_hotels', JSON.stringify(hotelsData));
+            renderHotels();
+            closeHotelModal();
+            showToast('已儲存住宿資訊 🏨');
+        }
+        function confirmDeleteHotel(id) {
+            openConfirmModal('確定刪除此住宿卡片嗎？', '', () => {
+                hotelsData = hotelsData.filter(h => h.id !== id);
+                localStorage.setItem('egypt2027_cream_hotels', JSON.stringify(hotelsData));
+                renderHotels();
+                showToast('已刪除住宿');
+            });
+        }
+
+        // ==================== 3. 埃及必吃美食清單 ====================
+        function filterFood(cat) {
+            currentFoodCat = cat;
+            document.querySelectorAll('.food-cat-btn').forEach(btn => {
+                btn.classList.remove('btn-cream-primary');
+                btn.classList.add('btn-cream-secondary');
+            });
+            const activeBtn = document.getElementById(`food-cat-${cat}`);
+            if (activeBtn) {
+                activeBtn.classList.remove('btn-cream-secondary');
+                activeBtn.classList.add('btn-cream-primary');
+            }
+            renderFoodGrid();
+        }
+
+        function toggleTriedFood(id, btnEl) {
+            if (triedFoods.includes(id)) {
+                triedFoods = triedFoods.filter(f => f !== id);
+                showToast('已取消收藏/打卡');
+            } else {
+                triedFoods.push(id);
+                if (btnEl) {
+                    btnEl.classList.remove('heart-pop');
+                    void btnEl.offsetWidth;
+                    btnEl.classList.add('heart-pop');
+                }
+                showToast('已收藏/打卡這道埃及美食！♡');
+            }
+            localStorage.setItem('egypt2027_cream_triedFoods', JSON.stringify(triedFoods));
+            renderFoodGrid();
+        }
+
+        function renderFoodGrid() {
+            const grid = document.getElementById('food-grid');
+            const progressEl = document.getElementById('food-progress');
+            if (progressEl) {
+                progressEl.textContent = `已解鎖 ${triedFoods.length} / ${foodData.length} 道`;
+            }
+
+            const filtered = currentFoodCat === 'all' ? foodData : foodData.filter(f => f.cat === currentFoodCat);
+            const catLabels = { main: '🍲 經典主食', meat: '🍖 烤肉料理', snack: '🥙 街頭小吃', drink: '🥤 飲品甜點' };
+
+            grid.innerHTML = filtered.map(food => {
+                const isTried = triedFoods.includes(food.id);
+                return `
+                    <div class="cream-card p-5 flex flex-col justify-between ${isTried ? 'bg-[#FFF9F2] border-[#EFBCC5]' : ''}">
+                        <div>
+                            <div class="flex items-center justify-between gap-2 mb-2.5">
+                                <span class="px-2.5 py-1 rounded-xl bg-[#F3E9DC] text-[#765C4D] text-[11px] font-bold">${catLabels[food.cat] || '美食'} · ${food.area}</span>
+                                <div class="flex items-center gap-1">
+                                    <button onclick="openEditFoodModal('${food.id}')" class="p-1.5 rounded-xl hover:bg-[#F3E9DC] text-[#9B8779] hover:text-[#765C4D]" title="編輯"><i class="fa-solid fa-pen text-xs"></i></button>
+                                    <button onclick="confirmDeleteFood('${food.id}')" class="p-1.5 rounded-xl hover:bg-[#F6DCE1] text-[#9B8779] hover:text-[#49382F]" title="刪除"><i class="fa-solid fa-trash-can text-xs"></i></button>
+                                    <button onclick="toggleTriedFood('${food.id}', this)" class="p-1.5 rounded-xl hover:bg-[#F6DCE1] transition" title="${isTried ? '取消打卡' : '收藏/打卡'}">
+                                        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="${isTried ? '#EFBCC5' : 'none'}" stroke="#765C4D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                            <path d="M12 20.5C12 20.5 4 15.2 4 9.5C4 6.8 6.1 4.8 8.6 4.8C10.2 4.8 11.4 5.6 12 6.7C12.6 5.6 13.8 4.8 15.4 4.8C17.9 4.8 20 6.8 20 9.5C20 15.2 12 20.5 12 20.5Z"/>
+                                        </svg>
+                                    </button>
+                                </div>
+                            </div>
+                            <h3 class="text-base font-black text-[#49382F] mb-1">${food.name}</h3>
+                            <p class="text-xs text-[#9B8779] leading-relaxed mb-3">${food.desc}</p>
+                        </div>
+                        <div class="flex items-center justify-between pt-3 border-t border-[#EFE5DA]">
+                            <span class="text-xs font-black text-[#765C4D]">${food.price}</span>
+                            <a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent('Egypt ' + food.name)}" target="_blank" class="px-3 py-1.5 rounded-xl btn-cream-sage text-xs font-bold flex items-center gap-1">
+                                <i class="fa-solid fa-location-arrow"></i> 搜尋餐廳
+                            </a>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function openAddFoodModal() {
+            document.getElementById('food-modal-title').textContent = '🍽️ 新增埃及美食';
+            document.getElementById('edit-food-id').value = '';
+            document.getElementById('edit-food-cat').value = 'main';
+            document.getElementById('edit-food-area').value = '';
+            document.getElementById('edit-food-name').value = '';
+            document.getElementById('edit-food-price').value = '';
+            document.getElementById('edit-food-desc').value = '';
+            document.getElementById('food-modal').classList.remove('hidden');
+        }
+        function openEditFoodModal(id) {
+            const f = foodData.find(item => item.id === id);
+            if (!f) return;
+            document.getElementById('food-modal-title').textContent = '✎ 編輯美食資訊';
+            document.getElementById('edit-food-id').value = f.id;
+            document.getElementById('edit-food-cat').value = f.cat;
+            document.getElementById('edit-food-area').value = f.area;
+            document.getElementById('edit-food-name').value = f.name;
+            document.getElementById('edit-food-price').value = f.price;
+            document.getElementById('edit-food-desc').value = f.desc;
+            document.getElementById('food-modal').classList.remove('hidden');
+        }
+        function closeFoodModal() { document.getElementById('food-modal').classList.add('hidden'); }
+        function saveFoodForm(e) {
+            e.preventDefault();
+            const id = document.getElementById('edit-food-id').value;
+            const obj = {
+                id: id || `eg-food-${Date.now()}`,
+                cat: document.getElementById('edit-food-cat').value,
+                area: document.getElementById('edit-food-area').value.trim() || '埃及',
+                name: document.getElementById('edit-food-name').value.trim(),
+                price: document.getElementById('edit-food-price').value.trim() || '待補充',
+                desc: document.getElementById('edit-food-desc').value.trim()
+            };
+            if (id) {
+                const idx = foodData.findIndex(item => item.id === id);
+                if (idx !== -1) foodData[idx] = obj;
+            } else {
+                foodData.unshift(obj);
+            }
+            localStorage.setItem('egypt2027_cream_foods', JSON.stringify(foodData));
+            renderFoodGrid();
+            closeFoodModal();
+            showToast('已儲存美食清單 🍽️');
+        }
+        function confirmDeleteFood(id) {
+            openConfirmModal('確定刪除這道美食嗎？', '', () => {
+                foodData = foodData.filter(f => f.id !== id);
+                triedFoods = triedFoods.filter(f => f !== id);
+                localStorage.setItem('egypt2027_cream_foods', JSON.stringify(foodData));
+                localStorage.setItem('egypt2027_cream_triedFoods', JSON.stringify(triedFoods));
+                renderFoodGrid();
+                showToast('已刪除該美食');
+            });
+        }
+
+        // ==================== 4. 阿拉伯語手指會話卡、即時翻譯、定位、救援與行前準備 ====================
+        function renderArabicPhrases() {
+            const grid = document.getElementById('arabic-phrases-grid');
+            grid.innerHTML = arabicPhrases.map((p, idx) => `
+                <div class="bg-[#FFF9F2] border border-[#EFE5DA] rounded-2xl p-4 flex flex-col justify-between hover:border-[#B99A83] transition">
+                    <div>
+                        <div class="flex items-center justify-between gap-1 mb-2">
+                            <span class="px-2.5 py-0.5 rounded-full bg-[#F6DCE1] text-[#49382F] text-[11px] font-bold">${p.cat}</span>
+                            <div class="flex items-center gap-1">
+                                <button onclick="copyText('${p.target.replace(/'/g, "\\'")}')" class="p-1.5 rounded-xl bg-[#F3E9DC] hover:bg-[#EFBCC5] text-[#49382F] transition" title="複製句子">
+                                    <i class="fa-regular fa-copy text-xs"></i>
+                                </button>
+                                <button onclick="openEditPhraseModal(${idx})" class="p-1.5 rounded-xl hover:bg-[#F3E9DC] text-[#9B8779] hover:text-[#765C4D]" title="編輯">
+                                    <i class="fa-solid fa-pen text-xs"></i>
+                                </button>
+                                <button onclick="confirmDeletePhrase(${idx})" class="p-1.5 rounded-xl hover:bg-[#F6DCE1] text-[#9B8779] hover:text-[#49382F]" title="刪除">
+                                    <i class="fa-solid fa-trash-can text-xs"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="text-xs font-bold text-[#9B8779] mb-1">${p.zh}</div>
+                        <div dir="auto" class="text-base font-black text-[#49382F] mb-1">${p.target}</div>
+                        ${p.pron ? `<div class="text-[11px] text-[#765C4D] mb-2">${p.pron}</div>` : ''}
+                    </div>
+                    <button onclick="openPhraseBigModal(${idx})" class="w-full py-2 rounded-xl btn-cream-secondary text-xs font-bold mt-2 flex items-center justify-center gap-1">
+                        <i class="fa-solid fa-expand"></i> 放大給當地人看
+                    </button>
+                </div>
+            `).join('');
+        }
+
+        function openPhraseBigModal(idx) {
+            const p = arabicPhrases[idx];
+            if (!p) return;
+            currentModalPhraseText = p.target;
+            document.getElementById('modal-category').textContent = p.cat;
+            document.getElementById('modal-zh').textContent = p.zh;
+            document.getElementById('modal-target').textContent = p.target;
+            document.getElementById('modal-pron').textContent = p.pron || '';
+            document.getElementById('phrase-big-modal').classList.remove('hidden');
+        }
+
+        function copyCurrentModalPhrase() {
+            if (currentModalPhraseText) copyText(currentModalPhraseText);
+        }
+
+        function openAddPhraseModal() {
+            document.getElementById('phrase-modal-title').textContent = '🗣️ 新增阿拉伯語會話卡';
+            document.getElementById('edit-phrase-idx').value = '';
+            document.getElementById('edit-phrase-cat').value = '日常會話';
+            document.getElementById('edit-phrase-zh').value = '';
+            document.getElementById('edit-phrase-target').value = '';
+            document.getElementById('edit-phrase-pron').value = '';
+            document.getElementById('phrase-modal').classList.remove('hidden');
+        }
+        function openEditPhraseModal(idx) {
+            const p = arabicPhrases[idx];
+            if (!p) return;
+            document.getElementById('phrase-modal-title').textContent = '✎ 編輯會話卡';
+            document.getElementById('edit-phrase-idx').value = idx;
+            document.getElementById('edit-phrase-cat').value = p.cat;
+            document.getElementById('edit-phrase-zh').value = p.zh;
+            document.getElementById('edit-phrase-target').value = p.target;
+            document.getElementById('edit-phrase-pron').value = p.pron || '';
+            document.getElementById('phrase-modal').classList.remove('hidden');
+        }
+        function closePhraseModal() { document.getElementById('phrase-modal').classList.add('hidden'); }
+        function savePhraseForm(e) {
+            e.preventDefault();
+            const idxStr = document.getElementById('edit-phrase-idx').value;
+            const obj = {
+                cat: document.getElementById('edit-phrase-cat').value.trim() || '日常會話',
+                zh: document.getElementById('edit-phrase-zh').value.trim(),
+                target: document.getElementById('edit-phrase-target').value.trim(),
+                pron: document.getElementById('edit-phrase-pron').value.trim()
+            };
+            if (idxStr !== '') {
+                arabicPhrases[parseInt(idxStr, 10)] = obj;
+            } else {
+                arabicPhrases.unshift(obj);
+            }
+            localStorage.setItem('egypt2027_cream_phrases', JSON.stringify(arabicPhrases));
+            renderArabicPhrases();
+            closePhraseModal();
+            showToast('已儲存會話卡 🗣️');
+        }
+        function confirmDeletePhrase(idx) {
+            openConfirmModal('確定刪除這張會話卡嗎？', '', () => {
+                arabicPhrases.splice(idx, 1);
+                localStorage.setItem('egypt2027_cream_phrases', JSON.stringify(arabicPhrases));
+                renderArabicPhrases();
+                showToast('已刪除會話卡');
+            });
+        }
+
+        // 即時語言翻譯 (繁中 ⇄ 阿拉伯文 / 英文)
+        let lastTranslatedText = '';
+        function updateTranslatePlaceholder() {
+            const dir = document.getElementById('trans-dir').value;
+            const input = document.getElementById('trans-input');
+            if (dir === 'zh-TW|ar') input.placeholder = '輸入想翻譯的中文（例如：請問這個多少錢？請不要加辣）...';
+            else if (dir === 'ar|zh-TW') input.placeholder = '輸入或貼上阿拉伯文...';
+            else input.placeholder = '輸入想翻譯成英文的中文句子...';
+        }
+
+        async function runLiveTranslate() {
+            const inputEl = document.getElementById('trans-input');
+            const outputEl = document.getElementById('trans-output');
+            const btn = document.getElementById('trans-btn');
+            const dir = document.getElementById('trans-dir').value;
+            const text = inputEl.value.trim();
+
+            if (!text) {
+                showToast('請先輸入要翻譯的文字喔！', true);
+                return;
+            }
+
+            const targetLang = dir.split('|')[1];
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> 翻譯中...';
+            outputEl.textContent = '正在連線翻譯中...';
+
+            try {
+                const res = await fetch(`https://api.mymemory.translated.net/get?q=${encodeURIComponent(text)}&langpair=${encodeURIComponent(dir)}`);
+                const data = await res.json();
+                if (data && data.responseData && data.responseData.translatedText) {
+                    const translated = data.responseData.translatedText;
+                    lastTranslatedText = translated;
+                    outputEl.setAttribute('dir', 'auto');
+                    outputEl.textContent = translated;
+                    showToast('翻譯完成 ✿');
+                } else {
+                    throw new Error('Empty translation');
+                }
+            } catch (err) {
+                outputEl.innerHTML = `<span class="text-sm text-[#765C4D] font-bold">目前離線或無法連線翻譯服務，請點擊開啟 Google 翻譯：</span>
+                    <div class="mt-2">
+                        <a href="https://translate.google.com/?sl=${dir.split('|')[0]}&tl=${targetLang}&text=${encodeURIComponent(text)}&op=translate" target="_blank" class="inline-block px-3 py-1.5 rounded-xl btn-cream-primary text-xs font-bold">開啟 Google 翻譯</a>
+                    </div>`;
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = '<i class="fa-solid fa-language"></i> 立即翻譯';
+            }
+        }
+
+        function showTranslatedInModal() {
+            if (!lastTranslatedText) {
+                showToast('請先執行翻譯再放大顯示喔！', true);
+                return;
+            }
+            const origText = document.getElementById('trans-input').value.trim();
+            currentModalPhraseText = lastTranslatedText;
+            document.getElementById('modal-category').textContent = '即時翻譯大字卡';
+            document.getElementById('modal-zh').textContent = origText;
+            document.getElementById('modal-target').textContent = lastTranslatedText;
+            document.getElementById('modal-pron').textContent = '請直接向當地店員、司機或導遊出示此畫面';
+            document.getElementById('phrase-big-modal').classList.remove('hidden');
+        }
+
+        function copyTranslatedResult() {
+            if (!lastTranslatedText) {
+                showToast('尚未產生翻譯結果', true);
+                return;
+            }
+            copyText(lastTranslatedText);
+        }
+
+        function searchNearbyFacility(keyword) {
+            const label = keyword.includes('Toilet') ? '公廁' : '藥局';
+            const openGoogleMap = (lat, lng) => {
+                const url = lat && lng
+                    ? `https://www.google.com/maps/search/${encodeURIComponent(keyword)}/@${lat},${lng},16z`
+                    : `https://www.google.com/maps/search/${encodeURIComponent('Egypt ' + keyword)}`;
+                window.open(url, '_blank');
+            };
+            if ('geolocation' in navigator) {
+                showToast(`正在取得您目前位置並搜尋附近${label}... 📍`);
+                navigator.geolocation.getCurrentPosition(
+                    (pos) => openGoogleMap(pos.coords.latitude, pos.coords.longitude),
+                    () => {
+                        showToast(`未取得定位權限，已為您開啟埃及${label}搜尋`);
+                        openGoogleMap(null, null);
+                    },
+                    { timeout: 5000 }
+                );
+            } else {
+                openGoogleMap(null, null);
+            }
+        }
+
+        // 緊急聯絡與駐外窗口渲染與編輯
+        function renderEmergencyCard() {
+            const card = document.getElementById('emergency-embassy-card');
+            card.innerHTML = `
+                <div class="flex flex-wrap items-start justify-between gap-3 mb-3">
+                    <div>
+                        <span class="inline-block px-2.5 py-0.5 rounded-full bg-[#F6DCE1] text-[#49382F] text-[11px] font-black mb-1.5">
+                            🇹🇼 旅外急難救助與當地窗口（出發前請核對最新資訊）
+                        </span>
+                        <h3 class="text-base sm:text-lg font-black text-[#49382F]">${emergencyData.title}</h3>
+                        <p class="text-xs text-[#9B8779] mt-0.5">${emergencyData.note}</p>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <a href="tel:${emergencyData.phone1.replace(/[^+\d]/g, '')}" class="px-3.5 py-2 rounded-2xl btn-cream-primary text-xs font-bold flex items-center gap-1.5">
+                            <i class="fa-solid fa-phone-flip"></i> 急難救助 ${emergencyData.phone1}
+                        </a>
+                        ${emergencyData.phone2 && /[0-9]/.test(emergencyData.phone2) ? `
+                            <a href="tel:${emergencyData.phone2.replace(/[^+\d]/g, '')}" class="px-3.5 py-2 rounded-2xl btn-cream-secondary text-xs font-bold flex items-center gap-1.5">
+                                <i class="fa-solid fa-phone"></i> ${emergencyData.phone2}
+                            </a>
+                        ` : `
+                            <button onclick="openEditEmergencyModal()" class="px-3.5 py-2 rounded-2xl btn-cream-secondary text-xs font-bold flex items-center gap-1.5">
+                                <i class="fa-solid fa-plus"></i> 填入當地導遊/保險電話
+                            </button>
+                        `}
+                    </div>
+                </div>
+            `;
+        }
+
+        function openEditEmergencyModal() {
+            document.getElementById('em-title').value = emergencyData.title;
+            document.getElementById('em-phone1').value = emergencyData.phone1;
+            document.getElementById('em-phone2').value = emergencyData.phone2;
+            document.getElementById('em-note').value = emergencyData.note;
+            document.getElementById('emergency-modal').classList.remove('hidden');
+        }
+        function closeEmergencyModal() { document.getElementById('emergency-modal').classList.add('hidden'); }
+        function saveEmergencyForm(e) {
+            e.preventDefault();
+            emergencyData = {
+                title: document.getElementById('em-title').value.trim(),
+                phone1: document.getElementById('em-phone1').value.trim(),
+                phone2: document.getElementById('em-phone2').value.trim(),
+                note: document.getElementById('em-note').value.trim()
+            };
+            localStorage.setItem('egypt2027_cream_emergency', JSON.stringify(emergencyData));
+            renderEmergencyCard();
+            closeEmergencyModal();
+            showToast('已更新緊急聯絡資訊 ✆');
+        }
+
+        // 行前打包清單 (三欄分類：重要文件、行李與用品、出發前確認)
+        function renderChecklist() {
+            const container = document.getElementById('checklist-container');
+            const doneCount = checklist.filter(i => i.done).length;
+            document.getElementById('checklist-progress').textContent = `完成 ${doneCount} / ${checklist.length}`;
+
+            const categories = ['重要文件', '行李與用品', '出發前確認'];
+            container.innerHTML = categories.map(cat => {
+                const items = checklist.filter(i => (i.cat || '重要文件') === cat);
+                return `
+                    <div class="bg-[#FFF9F2] border border-[#EFE5DA] rounded-2xl p-4">
+                        <h3 class="text-sm font-black text-[#49382F] mb-3 flex items-center justify-between">
+                            <span>${cat === '重要文件' ? '📄' : cat === '行李與用品' ? '🧳' : '✅'} ${cat}</span>
+                            <span class="text-[11px] font-bold text-[#9B8779]">${items.filter(x => x.done).length}/${items.length}</span>
+                        </h3>
+                        <div class="space-y-2">
+                            ${items.map(item => `
+                                <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl border ${item.done ? 'bg-[#DCE6D8]/45 border-[#DCE6D8]' : 'bg-[#FFFFFF] border-[#EFE5DA]'} transition">
+                                    <label class="flex items-start gap-2 cursor-pointer flex-1 select-none">
+                                        <input type="checkbox" ${item.done ? 'checked' : ''} onchange="toggleChecklistItem('${item.id}')" class="mt-0.5 w-4 h-4 rounded accent-[#765C4D]">
+                                        <span class="text-xs font-bold leading-snug ${item.done ? 'line-through text-[#9B8779]' : 'text-[#49382F]'}">${item.text}</span>
+                                    </label>
+                                    <button onclick="deleteChecklistItem('${item.id}')" class="text-[#9B8779] hover:text-[#49382F] p-1">
+                                        <i class="fa-solid fa-xmark text-xs"></i>
+                                    </button>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function toggleChecklistItem(id) {
+            const item = checklist.find(i => i.id === id);
+            if (item) item.done = !item.done;
+            localStorage.setItem('egypt2027_cream_checklist', JSON.stringify(checklist));
+            renderChecklist();
+        }
+
+        function addChecklistItem() {
+            const cat = document.getElementById('new-check-cat').value;
+            const input = document.getElementById('new-check-item');
+            const text = input.value.trim();
+            if (!text) return;
+            checklist.push({ id: `eg-chk-${Date.now()}`, cat, text, done: false });
+            localStorage.setItem('egypt2027_cream_checklist', JSON.stringify(checklist));
+            input.value = '';
+            renderChecklist();
+            showToast('已加入行前準備清單 ✿');
+        }
+
+        function deleteChecklistItem(id) {
+            checklist = checklist.filter(i => i.id !== id);
+            localStorage.setItem('egypt2027_cream_checklist', JSON.stringify(checklist));
+            renderChecklist();
+        }
+
+        // ==================== 5. 記帳與多人分帳功能 (EGP / USD / TWD) ====================
+        function saveMembersToStorage() {
+            localStorage.setItem('egypt2027_cream_members', JSON.stringify(tripMembers));
+        }
+
+        function addTripMember() {
+            const input = document.getElementById('new-member-input');
+            const name = input.value.trim();
+            if (!name) return;
+            if (tripMembers.includes(name)) {
+                showToast('這個旅伴名字已經存在囉！', true);
+                return;
+            }
+            tripMembers.push(name);
+            saveMembersToStorage();
+            input.value = '';
+            renderMembersAndSplitUI();
+            renderExpenses();
+            showToast(`已新增旅伴「${name}」👥`);
+        }
+
+        function removeTripMember(name) {
+            if (tripMembers.length <= 1) {
+                showToast('至少需要保留一位成員喔！', true);
+                return;
+            }
+            tripMembers = tripMembers.filter(m => m !== name);
+            saveMembersToStorage();
+            renderMembersAndSplitUI();
+            renderExpenses();
+            showToast(`已移除旅伴「${name}」`);
+        }
+
+        function renderMembersAndSplitUI() {
+            const tagsEl = document.getElementById('members-tags');
+            const payerSelect = document.getElementById('exp-payer');
+            const splitBox = document.getElementById('exp-split-checkboxes');
+            if (!tagsEl || !payerSelect || !splitBox) return;
+
+            tagsEl.innerHTML = tripMembers.map(m => `
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#F6DCE1] text-[#49382F] border border-[#EFBCC5] text-xs font-bold">
+                    <i class="fa-solid fa-user text-[#765C4D] text-[10px]"></i> ${m}
+                    ${tripMembers.length > 1 ? `<button onclick="removeTripMember('${m.replace(/'/g, "\\'")}')" class="text-[#765C4D] hover:text-[#49382F] ml-0.5"><i class="fa-solid fa-xmark"></i></button>` : ''}
+                </span>
+            `).join('');
+
+            const prevPayer = payerSelect.value;
+            payerSelect.innerHTML = tripMembers.map(m => `<option value="${m}">${m}</option>`).join('');
+            if (tripMembers.includes(prevPayer)) payerSelect.value = prevPayer;
+
+            splitBox.innerHTML = tripMembers.map(m => `
+                <label class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-[#FFF9F2] border border-[#EFE5DA] text-xs font-bold text-[#49382F] cursor-pointer select-none hover:border-[#765C4D]">
+                    <input type="checkbox" name="split-member" value="${m}" checked class="rounded accent-[#765C4D]">
+                    <span>${m}</span>
+                </label>
+            `).join('');
+        }
+
+        function toTwdAmount(amount, currency) {
+            const cur = (currency || 'EGP').toUpperCase();
+            if (cur === 'TWD') return amount;
+            if (cur === 'USD') return amount * (rates.USD || 32.5);
+            return amount * (rates.EGP || 0.65);
+        }
+
+        function calculateSplitBalances() {
+            const paidMap = {};
+            const shareMap = {};
+            tripMembers.forEach(m => { paidMap[m] = 0; shareMap[m] = 0; });
+
+            expenses.forEach(exp => {
+                const payer = exp.payer && paidMap.hasOwnProperty(exp.payer) ? exp.payer : tripMembers[0];
+                const participants = Array.isArray(exp.splitBetween) && exp.splitBetween.length > 0
+                    ? exp.splitBetween.filter(p => shareMap.hasOwnProperty(p))
+                    : [...tripMembers];
+                const validSplit = participants.length > 0 ? participants : [...tripMembers];
+                const twdVal = toTwdAmount(exp.amount, exp.currency);
+
+                paidMap[payer] += twdVal;
+                const perPerson = twdVal / validSplit.length;
+                validSplit.forEach(p => { shareMap[p] += perPerson; });
+            });
+
+            const balances = tripMembers.map(m => ({
+                name: m,
+                paid: Math.round(paidMap[m]),
+                share: Math.round(shareMap[m]),
+                net: Math.round(paidMap[m] - shareMap[m])
+            }));
+
+            const debtors = balances.filter(b => b.net < -1).map(b => ({ name: b.name, amount: -b.net })).sort((a, b) => b.amount - a.amount);
+            const creditors = balances.filter(b => b.net > 1).map(b => ({ name: b.name, amount: b.net })).sort((a, b) => b.amount - a.amount);
+            const transfers = [];
+
+            let i = 0, j = 0;
+            while (i < debtors.length && j < creditors.length) {
+                const transferAmt = Math.min(debtors[i].amount, creditors[j].amount);
+                if (transferAmt > 0) {
+                    transfers.push({ from: debtors[i].name, to: creditors[j].name, amount: Math.round(transferAmt) });
+                }
+                debtors[i].amount -= transferAmt;
+                creditors[j].amount -= transferAmt;
+                if (debtors[i].amount <= 1) i++;
+                if (creditors[j].amount <= 1) j++;
+            }
+
+            return { balances, transfers };
+        }
+
+        function copySettlementSummary() {
+            const { balances, transfers } = calculateSplitBalances();
+            let text = `✿ EGYPT 2027 埃及自由行分帳結算表 (NT$)\n====================================\n`;
+            balances.forEach(b => {
+                const status = b.net >= 0 ? `應收回 NT$${b.net.toLocaleString()}` : `需補付 NT$${Math.abs(b.net).toLocaleString()}`;
+                text += `• ${b.name}：墊付 NT$${b.paid.toLocaleString()} / 應分攤 NT$${b.share.toLocaleString()} (${status})\n`;
+            });
+            text += `\n🔄 結算轉帳建議：\n`;
+            if (transfers.length === 0) {
+                text += `目前帳目已完全平分結清！\n`;
+            } else {
+                transfers.forEach(t => {
+                    text += `👉 ${t.from} 給 ${t.to}：NT$${t.amount.toLocaleString()}\n`;
+                });
+            }
+            copyText(text.trim());
+            showToast('已複製分帳結算表，可直接貼到群組！📋');
+        }
+
+        function addExpense() {
+            const dateStr = document.getElementById('exp-date').value.trim() || `Day ${currentDay}`;
+            const nameInput = document.getElementById('exp-name');
+            const currency = document.getElementById('exp-currency').value;
+            const amountInput = document.getElementById('exp-amount');
+            const payer = document.getElementById('exp-payer').value || tripMembers[0];
+            const checkedBoxes = Array.from(document.querySelectorAll('input[name="split-member"]:checked')).map(cb => cb.value);
+
+            const name = nameInput.value.trim();
+            const amount = parseFloat(amountInput.value);
+
+            if (!name || isNaN(amount) || amount <= 0) {
+                showToast('請輸入正確的項目名稱與金額', true);
+                return;
+            }
+            if (checkedBoxes.length === 0) {
+                showToast('請至少勾選一位分帳對象喔！', true);
+                return;
+            }
+
+            expenses.unshift({
+                id: Date.now(),
+                date: dateStr,
+                name,
+                currency,
+                amount,
+                payer,
+                splitBetween: checkedBoxes
+            });
+            localStorage.setItem('egypt2027_cream_expenses', JSON.stringify(expenses));
+            nameInput.value = '';
+            amountInput.value = '';
+            renderExpenses();
+            showToast(`已記錄：${name} (${currency} ${amount.toLocaleString()})`);
+        }
+
+        function deleteExpense(id) {
+            expenses = expenses.filter(e => e.id !== id);
+            localStorage.setItem('egypt2027_cream_expenses', JSON.stringify(expenses));
+            renderExpenses();
+        }
+
+        function clearExpenses() {
+            openConfirmModal(
+                '確定要清空所有記帳紀錄嗎？',
+                '此操作會刪除目前的消費與分帳明細（旅伴名單會保留）。',
+                () => {
+                    expenses = [];
+                    localStorage.setItem('egypt2027_cream_expenses', JSON.stringify(expenses));
+                    renderExpenses();
+                    showToast('已清空所有記帳紀錄');
+                }
+            );
+        }
+
+        function renderExpenses() {
+            let totalEGP = 0, totalUSD = 0, totalTWD = 0;
+            expenses.forEach(item => {
+                const cur = (item.currency || 'EGP').toUpperCase();
+                if (cur === 'EGP') totalEGP += item.amount;
+                if (cur === 'USD') totalUSD += item.amount;
+                totalTWD += toTwdAmount(item.amount, cur);
+            });
+
+            document.getElementById('total-egp').textContent = `EGP ${Math.round(totalEGP).toLocaleString()}`;
+            document.getElementById('total-usd').textContent = `US$ ${Math.round(totalUSD).toLocaleString()}`;
+            document.getElementById('total-twd').textContent = `NT$ ${Math.round(totalTWD).toLocaleString()}`;
+
+            const { balances, transfers } = calculateSplitBalances();
+            const balancesEl = document.getElementById('member-balances-list');
+            const transfersEl = document.getElementById('settlement-transfers-list');
+
+            if (balancesEl) {
+                balancesEl.innerHTML = balances.map(b => {
+                    const isPositive = b.net >= 0;
+                    return `
+                        <div class="p-3 rounded-2xl bg-[#FFF9F2] border border-[#EFE5DA] flex items-center justify-between">
+                            <div>
+                                <div class="text-xs font-black text-[#49382F]">${b.name}</div>
+                                <div class="text-[11px] text-[#9B8779]">墊付 NT$${b.paid.toLocaleString()}</div>
+                            </div>
+                            <div class="text-right">
+                                <div class="text-xs font-black ${isPositive ? 'text-[#765C4D]' : 'text-[#49382F]'}">
+                                    ${isPositive ? `+NT$${b.net.toLocaleString()}` : `-NT$${Math.abs(b.net).toLocaleString()}`}
+                                </div>
+                                <div class="text-[10px] text-[#9B8779]">${isPositive ? '應收回' : '應補付'}</div>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+            }
+
+            if (transfersEl) {
+                if (transfers.length === 0) {
+                    transfersEl.innerHTML = `<div class="text-[#9B8779] py-2">目前帳目已平衡，無需轉帳 ✿</div>`;
+                } else {
+                    transfersEl.innerHTML = transfers.map(t => `
+                        <div class="bg-[#FFFFFF] rounded-2xl p-2.5 border border-[#EFE5DA] flex items-center justify-between">
+                            <div class="font-bold text-[#49382F]">
+                                <span class="text-[#765C4D]">${t.from}</span>
+                                <i class="fa-solid fa-arrow-right text-[#9B8779] mx-1"></i>
+                                <span>${t.to}</span>
+                            </div>
+                            <div class="font-black text-[#765C4D]">NT$${t.amount.toLocaleString()}</div>
+                        </div>
+                    `).join('');
+                }
+            }
+
+            const list = document.getElementById('expense-list');
+            if (expenses.length === 0) {
+                list.innerHTML = `<div class="text-center py-8 text-[#9B8779] text-sm">目前還沒有消費紀錄，快在上方記下第一筆埃及門票或戰利品吧 ♡</div>`;
+                return;
+            }
+
+            list.innerHTML = expenses.map(exp => {
+                const twd = Math.round(toTwdAmount(exp.amount, exp.currency));
+                const payer = exp.payer || tripMembers[0];
+                const splitList = Array.isArray(exp.splitBetween) && exp.splitBetween.length > 0 ? exp.splitBetween : tripMembers;
+                const perPersonTwd = Math.round(twd / splitList.length);
+
+                return `
+                    <div class="flex flex-wrap items-center justify-between gap-2 p-3.5 rounded-2xl bg-[#FFF9F2] border border-[#EFE5DA]">
+                        <div>
+                            <div class="flex flex-wrap items-center gap-1.5 mb-1">
+                                <span class="text-xs font-bold text-[#49382F] bg-[#F6DCE1] px-2.5 py-0.5 rounded-xl">${exp.date || '埃及'}</span>
+                                <span class="font-bold text-[#49382F] text-sm">${exp.name}</span>
+                            </div>
+                            <div class="text-[11px] text-[#9B8779] flex flex-wrap items-center gap-2">
+                                <span><strong class="text-[#765C4D]">${payer}</strong> 先付</span>
+                                <span>·</span>
+                                <span>平分 (${splitList.join('、')})：每人約 <strong>NT$${perPersonTwd.toLocaleString()}</strong></span>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-3 ml-auto">
+                            <div class="text-right">
+                                <div class="font-black text-[#49382F] text-sm">${exp.currency} ${exp.amount.toLocaleString()}</div>
+                                <div class="text-[11px] text-[#9B8779]">折合 NT$ ${twd.toLocaleString()}</div>
+                            </div>
+                            <button onclick="deleteExpense(${exp.id})" class="text-[#9B8779] hover:text-[#49382F] p-1 transition">
+                                <i class="fa-solid fa-trash-can text-xs"></i>
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // ==================== 6. 全站 JSON 備份還原 & 離線單一 HTML 下載 ====================
+        function exportItineraryJSON() {
+            const fullBackup = {
+                version: 'egypt-2027-cream-v1',
+                exportedAt: new Date().toISOString(),
+                overview: overviewData,
+                itinerary: itineraryData,
+                flights: flightsData,
+                hotels: hotelsData,
+                foods: foodData,
+                triedFoods: triedFoods,
+                phrases: arabicPhrases,
+                checklist: checklist,
+                emergency: emergencyData,
+                gallery: galleryPhotos,
+                members: tripMembers,
+                expenses: expenses,
+                rates: rates
+            };
+            const blob = new Blob([JSON.stringify(fullBackup, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `egypt-2027-cream-backup-${new Date().toISOString().slice(0, 10)}.json`;
+            a.click();
+            URL.revokeObjectURL(url);
+            showToast('已匯出埃及全站備份檔 (.json) 🎁');
+        }
+
+        function importItineraryJSON(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                try {
+                    const parsed = JSON.parse(e.target.result);
+                    if (parsed && Array.isArray(parsed.itinerary)) {
+                        if (parsed.overview) { overviewData = parsed.overview; localStorage.setItem('egypt2027_cream_overview', JSON.stringify(overviewData)); }
+                        itineraryData = parsed.itinerary; saveItineraryToStorage();
+                        if (Array.isArray(parsed.flights)) { flightsData = parsed.flights; localStorage.setItem('egypt2027_cream_flights', JSON.stringify(flightsData)); }
+                        if (Array.isArray(parsed.hotels)) { hotelsData = parsed.hotels; localStorage.setItem('egypt2027_cream_hotels', JSON.stringify(hotelsData)); }
+                        if (Array.isArray(parsed.foods)) { foodData = parsed.foods; localStorage.setItem('egypt2027_cream_foods', JSON.stringify(foodData)); }
+                        if (Array.isArray(parsed.triedFoods)) { triedFoods = parsed.triedFoods; localStorage.setItem('egypt2027_cream_triedFoods', JSON.stringify(triedFoods)); }
+                        if (Array.isArray(parsed.phrases)) { arabicPhrases = parsed.phrases; localStorage.setItem('egypt2027_cream_phrases', JSON.stringify(arabicPhrases)); }
+                        if (Array.isArray(parsed.checklist)) { checklist = parsed.checklist; localStorage.setItem('egypt2027_cream_checklist', JSON.stringify(checklist)); }
+                        if (parsed.emergency) { emergencyData = parsed.emergency; localStorage.setItem('egypt2027_cream_emergency', JSON.stringify(emergencyData)); }
+                        if (Array.isArray(parsed.gallery)) { galleryPhotos = parsed.gallery; localStorage.setItem('egypt2027_cream_gallery', JSON.stringify(galleryPhotos)); }
+                        if (Array.isArray(parsed.members) && parsed.members.length > 0) { tripMembers = parsed.members; saveMembersToStorage(); }
+                        if (Array.isArray(parsed.expenses)) { expenses = parsed.expenses; localStorage.setItem('egypt2027_cream_expenses', JSON.stringify(expenses)); }
+                        if (parsed.rates) { rates = parsed.rates; localStorage.setItem('egypt2027_cream_rates', JSON.stringify(rates)); }
+
+                        renderOverview();
+                        selectDay(1);
+                        renderFlights();
+                        renderHotels();
+                        renderFoodGrid();
+                        renderArabicPhrases();
+                        renderEmergencyCard();
+                        renderChecklist();
+                        renderGallery();
+                        renderMembersAndSplitUI();
+                        renderExpenses();
+                        showToast('成功還原埃及全站手帳資料！✿');
+                    } else {
+                        showToast('備份檔格式不正確，請確認檔案來源', true);
+                    }
+                } catch (err) {
+                    showToast('讀取備份檔失敗', true);
+                }
+                event.target.value = '';
+            };
+            reader.readAsText(file);
+        }
+
+        function downloadOfflineHTML() {
+            try {
+                const html = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+                const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = 'Egypt-2027-11days-9nights.html';
+                a.click();
+                URL.revokeObjectURL(url);
+                showToast('已下載離線版 HTML 網頁（包含目前所有修改與照片）📥');
+            } catch (e) {
+                showToast('下載失敗，請使用瀏覽器另存新檔', true);
+            }
+        }
+
+        // ==================== 頁面載入初始化 ====================
+        window.addEventListener('DOMContentLoaded', () => {
+            document.getElementById('rate-egp-twd').value = rates.EGP || 0.65;
+            document.getElementById('rate-usd-twd').value = rates.USD || 32.5;
+            convertFromEGP();
+            renderOverview();
+            switchMainTab('itinerary');
+            renderDaySelector();
+            renderDayContent(currentDay);
+            renderFlights();
+            renderHotels();
+            renderFoodGrid();
+            renderArabicPhrases();
+            renderEmergencyCard();
+            renderChecklist();
+            renderGallery();
+            renderMembersAndSplitUI();
+            renderExpenses();
+        });
+    </script>
+</body>
+</html>
